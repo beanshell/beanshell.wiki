@@ -283,7 +283,9 @@ of the document, without having to write a stub for each of them.
 > in the global scope as well, in which case you can handle arbitrary "unknown"
 > method invocations yourself, perhaps to implement your own "virtual" commands.
 > Try typing this on the command line:
-> ```beanshell
+> 
+> ```
+>     beanshell
 > invoke(name,args) { print("Command: "+name+" invoked!"); }
 > noSuchMethod();
 > // prints "Command: noSuchMethod() invoked!"

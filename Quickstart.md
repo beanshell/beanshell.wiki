@@ -9,7 +9,7 @@ for more information.
 Download and Run BeanShell
 </h2>
 
-Download the latest JAR file from http://www.beanshell.org
+Download the latest JAR file from https://github.com/beanshell/beanshell
 and start up BeanShell either in the graphical desktop mode or on
 the command line.
 

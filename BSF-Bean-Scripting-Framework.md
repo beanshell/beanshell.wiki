@@ -9,9 +9,42 @@ BeanShell supports the BSF API by providing the necessary adapter.
 This means that BeanShell can be used as a scripting language for any BSF
 2.3 capable application simply by dropping the bsh JAR file into the classpath.
 
+## Using Beanshell from BSF
 
 
-<h2>Ant</h2>
+The example below shows how BeanShell can be used via the BSF `BSFManager`:
+
+
+```java
+import org.apache.bsf.*;
+
+public class TestBshBSF {
+	public static void main( String [] args ) throws BSFException {
+		BSFManager mgr = new BSFManager();
+
+		// register beanshell with the BSF framework
+		String [] extensions = { "bsh" };
+		mgr.registerScriptingEngine( 
+			"beanshell", "bsh.util.BeanShellBSFEngine", extensions );
+
+		mgr.declareBean("foo", "fooString", String.class);
+		mgr.declareBean("bar", "barString", String.class);
+		mgr.registerBean("gee", "geeString");
+		
+		BSFEngine beanshellEngine = mgr.loadScriptingEngine("beanshell");
+
+		String script = "foo + bar + bsf.lookupBean(\"gee\")";
+		Object result = beanshellEngine.eval( "Test eval...", -1, -1, script );
+                System.out.println(result);
+                // fooStringbarStringgeeString
+	}
+	
+}
+```
+
+
+
+# Apache Ant
 
 <em>TODO: This section needs to be updated.  I'm not sure what version of Ant use
 the new and which use the old BSF API.</em>

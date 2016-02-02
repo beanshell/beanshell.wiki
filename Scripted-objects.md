@@ -1,15 +1,12 @@
-
-
-<name filename="objects">Scripted Objects</name>
-
 Many people who use BeanShell use it to write scripts that
 work with existing Java classes and APIs, or perform other kinds of dynamic
 activities for their own applications at run-time without the aid of a
 compiler.  Often this means writing relatively unstructured code -
 for example, a sequence of method invocations or loops, all contained in a
-single script file or eval() statement.
-In the previous section we saw that BeanShell is also capable of scripting
-methods, just like Java.  Creating methods and new BeanShell commands
+single script file or `eval()` statement.
+
+In the previous section we saw that BeanShell is also capable of [scripting
+methods](Scripted-methods), just like Java.  Creating methods and new BeanShell commands
 (which are just methods in their own files) is the
 natural progression of organizing your scripts into re-usable and
 maintainable components.
@@ -20,6 +17,7 @@ full breadth of object oriented programming.  In Java objects are the products
 of classes.  While BeanShell is compatible with standard Java syntax for
 statements, expressions, and methods, you can't yet script new Java classes
 within BeanShell.
+
 Instead, BeanShell allows you to script objects as "method closures",
 similar to the way it is done in Perl 5.x, JavaScript, and other object-capable
 scripting languages.  This style of scripting objects (which we'll describe

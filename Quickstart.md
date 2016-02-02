@@ -1,4 +1,3 @@
-<name filename="quickstart">Quick Start</name>
 
 Welcome to BeanShell.
 This is a crash course to get you going.  We'll leave out many

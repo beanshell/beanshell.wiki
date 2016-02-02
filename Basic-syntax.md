@@ -274,10 +274,9 @@ for( char c : "a string" )
 
 Supported iterable types include all the obvious things.
 
-<ul>
+
 * JDK 1.1+ - (no collections): Enumeration, arrays, Vector, String, StringBuffer
 * JDK 1.2+ - (w/collections): Collections, Iterator
-</ul>
 
 See also the BshIterator API which supports the ehanced for-loop and allows
 iteration over these types using the dynamically loaded BeanShell Collection

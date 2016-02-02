@@ -35,10 +35,10 @@ Or add BeanShell to your classpath like this:
 <em>windows:</em>  `set classpath=%classpath%;bsh-xx.jar`
 ```
 
-<tip>
-You can modify the classpath from within BeanShell using the `addClassPath()`
-and `setClassPath()` commands.
-</tip>
+> **Tip**:
+> You can modify the classpath from within BeanShell using the `addClassPath()`
+> and `setClassPath()` commands.
+
 
 You can then run BeanShell in either a GUI or command line mode:
 
@@ -164,11 +164,11 @@ See the complete list of [BeanShell Commands](BeanShell-commands)
 for more information.
 
 
-<tip>
-BeanShell commands are not really "built-in" but are simply BeanShell scripts
-that are automatically loaded from the classpath.  You can add your
-own scripts to the classpath to extend the basic command set.
-</tip>
+> **Tip**:
+> BeanShell commands are not really "built-in" but are simply BeanShell scripts
+> that are automatically loaded from the classpath.  You can add your
+> own scripts to the classpath to extend the basic command set.
+
 
 <h2>
 Scripted Methods

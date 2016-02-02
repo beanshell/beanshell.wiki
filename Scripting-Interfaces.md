@@ -283,13 +283,12 @@ of the document, without having to write a stub for each of them.
 > in the global scope as well, in which case you can handle arbitrary "unknown"
 > method invocations yourself, perhaps to implement your own "virtual" commands.
 > Try typing this on the command line:
-> 
-> ```
->     beanshell
-> invoke(name,args) { print("Command: "+name+" invoked!"); }
-> noSuchMethod();
-> // prints "Command: noSuchMethod() invoked!"
-> ```
+
+```java
+   invoke(name,args) { print("Command: "+name+" invoked!"); }
+   noSuchMethod();
+   // prints "Command: noSuchMethod() invoked!"
+```
 
 <h2>Threads - Scripting Runnable</h2>
 
@@ -319,7 +318,7 @@ variables or objects) you can write multi-threaded scripts.
 
 > **Note**:
 > You can use the `bg()` "background" command to run an external script in a
-> separate thread.  See bg().
+> separate thread. 
 
 
 <h2>Limitations</h2>

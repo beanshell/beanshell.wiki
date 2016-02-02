@@ -26,8 +26,8 @@ BeanShell in the extensions folder and wish to use it with BSF applications
 like Jakarta Ant you must install the bsf.jar in the same location).
 
 To install as an extension place the bsh.jar file in your
-$JAVA_HOME/jre/lib/ext folder.  (OSX users: place the bsh.jar in
-/Library/Java/Extensions or ~/Library/Java/Extensions for individual users.)
+`$JAVA_HOME/jre/lib/ext` folder.  (OSX users: place the bsh.jar in
+`/Library/Java/Extensions` or `~/Library/Java/Extensions` for individual users.)
 
 Or add BeanShell to your classpath like this:
 

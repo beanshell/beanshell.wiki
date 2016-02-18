@@ -1,5 +1,5 @@
 
-BeanShell is capable of some very fine grained and sophisticated class 
+BeanShell is capable of some very fine grained and sophisticated class
 reloading and modifications to the class path.  BeanShell can even map
 the entire class path to allow for automatic importing of classes.
 
@@ -19,7 +19,7 @@ addClassPath( "/home/pat/java/mystuff.jar" );
 addClassPath( new URL("http://myserver/~pat/somebeans.jar") );
 ```
 
-Note that if you add class path that overlaps with the existing Java user 
+Note that if you add class path that overlaps with the existing Java user
 classpath then the new path will effectively reload the classes in that
 area.
 
@@ -34,7 +34,7 @@ addClassPath("."); // /tmp
 
 <strong>setClassPath( URL [] )</strong>
 
-Change the entire classpath to the specified array of directories and/or 
+Change the entire classpath to the specified array of directories and/or
 archives.  
 
 
@@ -43,7 +43,7 @@ classes to be reloaded (including any in the Java user class path at startup).
 Please see "Class Reloading" below for further details.
 
 
-Note: setClassPath() cannot currently be used to make the classpath smaller 
+Note: setClassPath() cannot currently be used to make the classpath smaller
 than the Java user path at startup.
 
 
@@ -58,7 +58,7 @@ following statement to trigger automatic importing:
 ```
 
 There may be a significant delay while the class path is mapped.  This is why
-auto-importing is not turned on by default.  When run interactively, Bsh will 
+auto-importing is not turned on by default.  When run interactively, Bsh will
 report the areas that it is mapping.
 
 
@@ -68,17 +68,17 @@ remap as necessary.
 
 
 <em>
-Note: As of BeanShell 1.1alpha new class files added to the classpath 
+Note: As of BeanShell 1.1alpha new class files added to the classpath
 (from outside of BeanShell) after mapping will not be seen in imports.
 </em>
 
 
 <h2>Reloading Classes</h2>
 
-BeanShell provides an easy to use mechanism for reloading classes from the 
-classpath.  It is possible in BeanShell to reload arbitrary subsets of classes 
-down to a single class file.  However There are subtle issues to be understood 
-with respect to what it means to reload a class in the Java environment. 
+BeanShell provides an easy to use mechanism for reloading classes from the
+classpath.  It is possible in BeanShell to reload arbitrary subsets of classes
+down to a single class file.  However There are subtle issues to be understood
+with respect to what it means to reload a class in the Java environment.
 Please see the discussion of class loading detail below.  But in a nutshell,
 it is important that classes which work together be reloaded together at
 the same time, unless you know what you are doing.
@@ -86,7 +86,7 @@ the same time, unless you know what you are doing.
 
 <strong>reloadClasses( [ package name ] )</strong>
 
-The most course level of class reloading is accomplished by issuing the 
+The most course level of class reloading is accomplished by issuing the
 reloadClasses() command with no arguments.  
 
 ```java
@@ -99,13 +99,13 @@ addClassPath()).
 
 
 <em>
-Note: that reloading the full path is actually a light weight operation that 
+Note: that reloading the full path is actually a light weight operation that
 simply replaces the class loader - normal style class loading is done as
 classes are subsequently referenced.
 </em>
 
 
-Be aware that any object instances which you have previously created may not 
+Be aware that any object instances which you have previously created may not
 function with new objects created by the new class loader.  Please see the
 discussion of class loading details below.
 
@@ -124,14 +124,14 @@ if you have some of the package in one directory and some in another).
 As a special case for reloading unpackaged classes the following commands
 are equivalent:
 ```java
-reloadClasses(".*") 
+reloadClasses(".*")
 reloadClasses("&lt;unpackaged&gt;")
 ```
 
 
 You can also reload just an individual class file:
 ```java
-reloadClasses("mypackage.MyClass") 
+reloadClasses("mypackage.MyClass")
 ```
 
 <em>Note: As of alpha1.1 classes contained in archives (jar files) cannot be
@@ -142,7 +142,7 @@ reloaded. i.e. jar files cannot be swapped.</em>
 
 Unlike the reloadClases() command which reloads the entire class path,
 when you issue a command to reload a package or individual class name
-BeanShell must map some portions of the classpath to find the location of 
+BeanShell must map some portions of the classpath to find the location of
 those class files.  This operation can be time consuming, but it is only
 done once.  If running in interactive mode feedback will be given on the
 progress of the mapping.
@@ -150,7 +150,7 @@ progress of the mapping.
 
 <h2>Loading Classes Explicitly</h2>
 
-In order to perform an explicit class lookup by name while taking into 
+In order to perform an explicit class lookup by name while taking into
 account any BeanShell class path modification you must use a replacement
 for the standard Class.forName() method.
 
@@ -171,26 +171,26 @@ methods can be used to set an external class loader which is consulted
 for all basic class loading in BeanShell.  
 
 
-BeanShell will use the specified class loader at the same point where it 
-would otherwise use the plain Class.forName().  If no explicit classpath 
-management is done from the script (addClassPath(), setClassPath(), 
+BeanShell will use the specified class loader at the same point where it
+would otherwise use the plain Class.forName().  If no explicit classpath
+management is done from the script (addClassPath(), setClassPath(),
 reloadClasses()) then BeanShell will only use the supplied classloader.  
-If additional classpath management is done then BeanShell will perform that 
-in addition to the supplied external classloader.  However BeanShell is not 
+If additional classpath management is done then BeanShell will perform that
+in addition to the supplied external classloader.  However BeanShell is not
 currently able to reload classes supplied through the external classloader.  
 
 
 
 <h2>Class Loading in Java</h2>
 
-A fundamental Java security proposition is that classes may only be loaded 
+A fundamental Java security proposition is that classes may only be loaded
 through a class loader once and that classes loaded through different class
 loaders live in different name spaces.  By different name spaces I mean that
 they are not considered to be of the same type, even if they came from the
 very same class file.
 
 You can think of this in the following way:  When you load classes through
-a new class loader imagine that every class name is prefixed with the 
+a new class loader imagine that every class name is prefixed with the
 identifier "FromClassLoaderXXX" and that all internal references to other
 classes loaded through that class loader are similarly rewritten.  Now if
 you attempt to pass a reference to a class instance loaded through another
@@ -210,7 +210,7 @@ which allows both course class path extension and fine grained individual
 class reloading.
 
 
-<strong>Thriftiness</strong> - Abiding by the BeanShell thriftiness 
+<strong>Thriftiness</strong> - Abiding by the BeanShell thriftiness
 proposition: no class loading code is exercised unless directed by a
 command.  BeanShell begins with no class loader and only adds class loading
 in layers as necessary to achieve desired effects.
@@ -218,16 +218,15 @@ in layers as necessary to achieve desired effects.
 
 The following diagram illustrates the two layer class loading scheme:
 
-<img src="https://cdn.rawgit.com/beanshell/beanshell/2.0b5/docs/manual/images/bshclassloading.gif"/>
+![two layer class loading scheme](images/bshclassloading.gif)
 
-
-A "base" class loader is used to handle course changes to the classpath 
+A "base" class loader is used to handle course changes to the classpath
 including added path.  Unless directed by setClassPath() the base loader will
 only add path and will not cover existing Java user class path.  This prevents
 unnecessary class space changes for the existing classes.
 
 
-Packages of classes and individual classes are mapped in sets by class 
+Packages of classes and individual classes are mapped in sets by class
 loaders capable of handling discrete files.  A mapping of reloaded classes
 is maintained.  The discrete file class loaders will also use this mapping
 to resolve names outside there space, so when any individual class is reloaded
@@ -241,7 +240,5 @@ remove existing object instances.
 
 
 Type caching is extremely important to BeanShell performance.  So changing
-the classloader, which necessitates clearing all type caches, should be 
-considered an expensive operation. 
-
-
+the classloader, which necessitates clearing all type caches, should be
+considered an expensive operation.

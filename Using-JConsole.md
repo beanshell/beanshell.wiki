@@ -1,6 +1,6 @@
 
-<img src="https://cdn.rawgit.com/beanshell/beanshell/2.0b5/docs/manual/images/colorconsole.jpg"/>
 
+![Color console](images/colorconsole.jpg)
 
 The bsh.util.JConsole is a light weight graphical shell console window,
 with simple command editing and history capabilities.  BeanShell uses

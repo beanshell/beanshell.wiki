@@ -1,4 +1,5 @@
-<img src="https://cdn.rawgit.com/beanshell/beanshell/2.0b5/docs/manual/images/embeddedmode.gif"/>
+
+![Embedded mode](images/embeddedmode.gif)
 
 BeanShell was designed not only as a standalone scripting language - to run
 scripts from files or on the command line -  but to be easily embeddable in

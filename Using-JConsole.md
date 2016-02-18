@@ -1,6 +1,6 @@
 
 
-![Color console](images/colorconsole.jpg)
+![jconsole example](images/jconsole.png)
 
 The bsh.util.JConsole is a light weight graphical shell console window,
 with simple command editing and history capabilities.  BeanShell uses

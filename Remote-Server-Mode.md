@@ -1,13 +1,13 @@
 
 <name filename="remotemode" >Remote Server Mode</name>
 
-<img src="remotemode.gif"/>
+<img src="images/remotemode.gif"/>
 <br CLEAR="ALL"/>
 
-Remote server mode lets you access a BeanShell Interpreter inside of a 
+Remote server mode lets you access a BeanShell Interpreter inside of a
 remote VM.
 With remote server mode activated you can literally telnet into the running
-application and type commands at the BeanShell shell prompt.  Or, even better, 
+application and type commands at the BeanShell shell prompt.  Or, even better,
 you can use any web browser to bring up a remote GUI console.
 <p/>
 
@@ -65,19 +65,19 @@ Minmal (old) AWT based Console page
 </table>
 
 The httpd server then serves the remote console applet.
-When it starts you will have a BeanShell session that looks like the 
+When it starts you will have a BeanShell session that looks like the
 regular console, but is connected to the remote BeanShell VM.
 <p/>
 
-<img src="remoteconsole.gif"/>
+<img src="images/remoteconsole.gif"/>
 <p/>
 
-You can open as many sessions into that VM as you like in this way, but 
+You can open as many sessions into that VM as you like in this way, but
 note that unlike the BeanShell desktop environment -
 <strong>
 All remote sessions share the same global scope.
 </strong>
-You are effectively working in the same interpreter instance for all 
+You are effectively working in the same interpreter instance for all
 connections.  This is intended as a feature, as the primary usefulness of
 this mode is for debugging.  You can set variables and access components
 across many sessions.
@@ -97,7 +97,7 @@ i.set( "myapp", this );  // Provide a reference to your app
 i.set( "portnum", 1234 );  
 i.eval("setAccessibility(true)"); // turn off access restrictions
 
-i.eval("server(portnum)"); 
+i.eval("server(portnum)");
 ```
 
 Here we have set up the interpreter instance just as we would to do any
@@ -119,7 +119,7 @@ telnet &lt;myhost&gt; &lt;port+1&gt;
 ```
 
 Note that this command line is not very friendly.  In particular it does not
-respond to gratuitous newlines with a new prompt (as the text only 
+respond to gratuitous newlines with a new prompt (as the text only
 Interpreter command line does).
 <p/>
 
@@ -127,6 +127,3 @@ Interpreter command line does).
 At the time of this writing there is no explicit way to close a session.
 BeanShell will simply detect the end of streams.
 </em>
-
-
-

@@ -15,7 +15,7 @@ A Swing enabled JConsole usable with the Java plug-in
 
 <a href="https://cdn.rawgit.com/wiki/beanshell/beanshell/Applet-Demo-2.0b6.html">
 BeanShell Demo with Swing Console</a>
-(https://cdn.rawgit.com/wiki/beanshell/beanshell/Applet-Demo-2.0b6.html, from
+(https://cdn.rawgit.com/wiki/beanshell/beanshell/Applet-Demo-2.0b6.html, 
 see <a href="Applet-Demo-2.0b6.html">Applet-Demo-2.0b6.html</a>)
 
 Also available from

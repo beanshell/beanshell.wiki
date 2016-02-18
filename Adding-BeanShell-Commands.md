@@ -219,8 +219,9 @@ to reach the context of whomever called bar().  The 'this.caller' reference
 always refers to the calling context of the current method context.
 
 
-<img src="caller.gif"/>
+<img src="images/caller.gif"/>
 
+![](images/caller.gif)
 
 The diagram above shows the foo() and bar() scopes, along with the caller's
 scope access via 'this.caller'.

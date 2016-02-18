@@ -24,11 +24,8 @@ be used as scripted objects.  From here on We'll refer to 'this',
 'super', 'global', and any other reference to a scripted object context in
 general as a <em>'this' type reference</em>.
 
-
-<note>
-If you print a 'this' type reference you'll see what it refers to:
-
-<pre>
+> **Note**: If you print a 'this' type reference you'll see what it refers to:
+> ```
     BeanShell 1.3 - by Pat Niemeyer (pat@pat.net)
     bsh % print( this );
     'this' reference (XThis) to Bsh object: global
@@ -36,9 +33,8 @@ If you print a 'this' type reference you'll see what it refers to:
     bsh % foo();
     'this' reference (XThis) to Bsh object: foo
     'this' reference (XThis) to Bsh object: global
-</pre>
-</note>
-
+```
+>
 
 The above note shows that the foo() method's 'this' reference is local
 (named 'foo') and that it's parent is the global scope; the same scope in
@@ -81,13 +77,13 @@ foo() {
 In the above example we used a global object to hold some state, rather than
 putting the 'value' variable directly in the global scope.
 
-<tip>
+> **Tip**:
 In the above example we used the BeanShell object() command to create an
 "empty" BeanShell scripted object context in which to hold some data.  The
 object() command is just a standard empty method named object() that
 returns 'this'.  The variable 'dataholder' above is a 'this' type reference and
 has all of the properties of any other BeanShell object scope.
-</tip>
+
 
 <h2>Synchronized Methods Revisited</h2>
 

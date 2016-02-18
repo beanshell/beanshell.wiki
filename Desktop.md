@@ -17,8 +17,8 @@ cut & paste, and variable and class name completion.
 
 ## Editor Windows
 
-<img src="images/editorwindow.gif"/>
+<img src="images/editorwindow.png"/>
 
 ## The Class Browser
 
-<img src="images/bshclassbrowser.gif"/>
+<img src="images/bshclassbrowser.png"/>

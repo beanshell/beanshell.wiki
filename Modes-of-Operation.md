@@ -21,7 +21,7 @@ within these third party tools.
 
 <h2>Standalone</h2>
 
-<img src="images/scriptmode.gif"/>
+<img src="images/scriptmode.png"/>
 <br CLEAR="ALL"/>
 
 You can use BeanShell to run scripts from the command line or enter

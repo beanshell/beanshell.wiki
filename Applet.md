@@ -1,7 +1,7 @@
 
 <name filename="appletmode">The BeanShell Demo Applet</name>
 
-<img src="images/appletmode.gif"/>
+<img src="images/appletmode.png"/>
 
 The BeanShell Applet is primarily for demonstration and educational purposes.
 It allows you to experiment with BeanShell live, directly in your web

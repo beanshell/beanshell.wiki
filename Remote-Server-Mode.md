@@ -1,7 +1,7 @@
 
 <name filename="remotemode" >Remote Server Mode</name>
 
-<img src="images/remotemode.gif"/>
+<img src="images/remotemode.png"/>
 <br CLEAR="ALL"/>
 
 Remote server mode lets you access a BeanShell Interpreter inside of a
@@ -69,7 +69,7 @@ When it starts you will have a BeanShell session that looks like the
 regular console, but is connected to the remote BeanShell VM.
 <p/>
 
-<img src="images/remoteconsole.gif"/>
+<img src="images/remoteconsole.png"/>
 <p/>
 
 You can open as many sessions into that VM as you like in this way, but

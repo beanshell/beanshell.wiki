@@ -1,7 +1,7 @@
 
 <name filename="servletmode">BshServlet and Servlet Mode Scripting</name>
 
-<img src="images/servletmode.gif"/>
+<img src="images/servletmode.png"/>
 <br CLEAR="ALL"/>
 
 BshServlet is a simple servlet that can be used to evaluate BeanShell

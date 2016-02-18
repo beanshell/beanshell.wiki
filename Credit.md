@@ -18,7 +18,7 @@ Finally, I will put in a plug for myself:
 Pat Niemeyer (pat@pat.net)
 <p/>
 
-<img align="left" src="images/lj.gif"/>
+<img align="left" src="images/lj.png"/>
 If you like BeanShell check out my book:
 
 <a href="http://www.ora.com/catalog/learnjava2/">

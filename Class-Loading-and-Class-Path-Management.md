@@ -218,7 +218,7 @@ in layers as necessary to achieve desired effects.
 
 The following diagram illustrates the two layer class loading scheme:
 
-![two layer class loading scheme](images/bshclassloading.gif)
+![two layer class loading scheme](images/bshclassloading.png)
 
 A "base" class loader is used to handle course changes to the classpath
 including added path.  Unless directed by setClassPath() the base loader will

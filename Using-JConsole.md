@@ -1,5 +1,4 @@
 
-
 ![jconsole example](images/jconsole.png)
 
 The bsh.util.JConsole is a light weight graphical shell console window,

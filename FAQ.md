@@ -250,7 +250,7 @@
 		<hr/>
 	
 <a name="10">
-<h2>
+<h2 id="10">
 		What's wrong with running the interpreter on the command line under
 		Solaris?
 		</h2>

@@ -3,7 +3,7 @@
 
 Now that we've seen how methods can be nested and treated as objects, we
 can revisit the topic of variable scope and scope modifiers.
-<p/>
+
 
 <h2>'this', 'super', and 'global'</h2>
 
@@ -16,14 +16,14 @@ these concepts are related.  Any method scope, and indeed the 'global' scope,
 can be thought as an object context. A scripted object can be thought of as
 encapsulated in a parent scope that determines its "environment" - its inherited
 variables and methods.  
-<p/>
+
 
 The references 'this', 'super', and 'global' are really the same
 kind of reference - references to BeanShell method contexts, which can
 be used as scripted objects.  From here on We'll refer to 'this',
 'super', 'global', and any other reference to a scripted object context in
 general as a <em>'this' type reference</em>.
-<p/>
+
 
 <note>
 If you print a 'this' type reference you'll see what it refers to:
@@ -38,7 +38,7 @@ If you print a 'this' type reference you'll see what it refers to:
     'this' reference (XThis) to Bsh object: global
 </pre>
 </note>
-<p/>
+
 
 The above note shows that the foo() method's 'this' reference is local
 (named 'foo') and that it's parent is the global scope; the same scope in

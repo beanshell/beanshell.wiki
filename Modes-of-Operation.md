@@ -12,7 +12,7 @@ There are currently five basic modes of operation for running BeanShell:
 </ul>
 
 We'll outline these in this and the coming sections.
-<p/>
+
 
 BeanShell is also integrated into a number of other tools and development
 environments including the Emacs JDE and the NetBeans/Forte for Java IDE.
@@ -27,7 +27,7 @@ within these third party tools.
 You can use BeanShell to run scripts from the command line or enter
 statements interactively by starting the bsh.Interpreter class.
 (See "Quickstart" for instructions on adding BeanShell to your classpath.)
-<p/>
+
 
 ```java
  java bsh.Interpreter [ filename ] [ arg ] [ ... ]  // Run a script file
@@ -59,7 +59,7 @@ The bsh.Remote launcher is the equivalent of bsh.Interpreter, but runs
 the specified file in a remote BeanShell engine.  The remote engine may
 be a servlet mode BeanShell engine (BshServlet) or a native server mode
 remote BeanShell instance (embedded interpreter).
-<p/>
+
 
 bsh.Remote accepts a URL and filename as arguments:
 
@@ -80,7 +80,7 @@ server mode.
 At the time of this writing bsh: style URLs for accessing native remote
 server mode instances are not implemented.
 </em>
-<p/>
+
 
 In either case, bsh.Remote sends the script to the remote engine for
 evaluation.  If Remote can parse the retun value of the script as an integer
@@ -110,7 +110,7 @@ This is useful for quick "one liners"; however it does not offer
 creature comforts such as command line history and editing.  We should note
 that some shells, such as the Windows environment, do command line history
 and editing automatically - providing these features for BeanShell.
-<p/>
+
 
 <tip>
 You can exit from an interactive shell by typing Control-D.
@@ -118,7 +118,7 @@ You can exit from an interactive shell by typing Control-D.
 
 The return statement is ignored in interactive mode (it does not exit the
 shell).
-<p/>
+
 
 <h2>The .bshrc Init File</h2>
 
@@ -127,7 +127,7 @@ in the user's home directory.  If the file is found it is sourced into the
 interactive shell.  You can use this to perform setup for your interactive
 use.  For example, to add additional default imports or to toggle on the
 show() command if you prefer that.
-<p/>
+
 
 The location of the .bshrc file is determined by the Java system property
 "user.home", which has different locations under different operating systems.

@@ -5,7 +5,7 @@ object scripting language features, written in Java.  BeanShell executes
 standard Java statements and expressions but also extends Java into the 
 scripting domain with common scripting language conventions and syntax.
 BeanShell is a <em>natural</em> scripting language for Java.
-<p/>
+
 
 <h2>Scripting vs. Application Languages</h2>
 
@@ -22,7 +22,7 @@ Without types, compilation is reduced to just a grammar check and an
 optimization for speed.
 From the developer's perspective, it is also the type system that 
 characterizes the way in which we interact with the code.
-<p/>
+
 
 Types are good.  Without strongly type languages it would be very hard to
 write large scale systems and make any assertions about their correctness
@@ -32,7 +32,7 @@ tedious during certain kinds of development or special applications where
 it is flexibility and not program structure that is paramount.  
 There are times where simplicity and ease of use is a more important 
 criterion.  
-<p/>
+
 
 This is not just rationalization to cover some underlying laziness.  
 Productivity affects
@@ -40,7 +40,7 @@ what people do and more importantly do *not* do in the real world, much more
 than you might think.  There is a lot of important software that exists in 
 the world today only because the cost/benefit ratio in some developer's mind 
 reached a certain threshold.  
-<p/>
+
 
 Unit testing - one of the foundations of 
 writing good code - is a prime example.  Unit tests for well written code are, 
@@ -52,15 +52,15 @@ Give developers have a tool that makes it easy to perform a test with a line or
 two of code they will probably use it.  If, moreover, it is also a tool that
 they enjoy using during their development process - that saves the time, they
 will be even more inclined to use it.   
-<p/>
+
 
 Customizability through scripting also opens the door to applications that 
 are more powerful than the sum of their parts.  When users can extend, enhance,
 and add to their applications they use them in new and unexpected ways.
-<p/>
+
 
 Scripting is powerful.
-<p/>
+
 
 
 <h2>Tearing Down the Barriers</h2>
@@ -69,7 +69,7 @@ Traditionally scripting languages have traded
 in the power of types for simplicity.  Most scripting languages distill the 
 type system to just one or a handful of types such as strings, numbers, or 
 simple lists.  This is sufficient for many kinds of scripting.  
-<p/>
+
 
 Many scripting languages operate in a loose, unstructured land - a place 
 dominated by text and course-grained tools.  
@@ -81,7 +81,7 @@ and the application languages created by the collapse of the type system
 in-between.
 The scripting languages have remained a separate species, isolated and 
 speaking a different dialect from their brothers the application languages.  
-<p/>
+
 
 BeanShell is a new kind of scripting language.  BeanShell begins with 
 the standard Java language and bridges it into the scripting domain in a 
@@ -90,7 +90,7 @@ It is possible to write BeanShell scripts that look exactly like Java
 method code.  But it's also possible to write scripts that look more like
 a traditional scripting language, while still maintaining the framework
 of the Java syntax.
-<p/>
+
 
 BeanShell emulates typed variables and parameters when they are used.  This 
 allows you to "seed" your code with strong types where appropriate.  You can 
@@ -99,7 +99,7 @@ closer to Java.  Eventually you may find that you want to compile
 these methods and maintain them in standard Java.  With BeanShell this is
 easy.  BeanShell does not impose a syntactic boundary between your 
 scripts and Java.
-<p/>
+
 
 But the bridge to Java extends much deeper than simple code similarity.  
 BeanShell is one of a new breed of scripting languages made possible by
@@ -109,7 +109,7 @@ live, Java objects - passing them into and out of your scripts.  Combined
 with BeanShell's ability to implement Java interfaces, you can achieve 
 seamless and simple integration of scripting into your Java applications.
 BeanShell does not impose a type boundary between your scripts and Java.
-<p/>
+
 
 <h2>History</h2>
 
@@ -123,7 +123,7 @@ would not only spark a revolution, but that I would be writing one of the
 first books on the new Java language (Exploring Java, 
 O'Reilly &amp; Associates) and creating 
 Java's first scripting language, BeanShell, drawing inspiration from Tcl.
-<p/>
+
 
 BeanShell's first public release was not until 1997, but I had been
 poking at it in one form or another for some time before that. BeanShell 
@@ -131,7 +131,7 @@ as a language became practical when Sun added reflection to the Java language
 in version 1.1.  After that, and after having seen its value in helping me 
 create examples and snippets for the second edition of my book, I decided to
 try to polish it up and release it.
-<p/>
+
 
 BeanShell has slowly, but steadily gained popularity since then.  It has
 grown in fits and spurts as its contributor's time has allowed.  But recently
@@ -144,7 +144,7 @@ to nine year olds.  BeanShell is being used in everything from large
 financial applications all the way down to embedded systems floating in Buoys 
 in the pacific ocean.   I attribute this success to the power of the open 
 source development model and owe many thanks to everyone who has contributed.
-<p/>
+
 
 <h2>Conclusion</h2>
 
@@ -154,5 +154,5 @@ rich history of scripting languages for its scripting syntax and uses it to
 very conservatively extend the Java language into this new domain.
 I hope that you have half as much fun using BeanShell as I have had working
 on it and I welcome all comments and suggestions.
-<p/>
+
 

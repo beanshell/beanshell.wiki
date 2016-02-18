@@ -6,14 +6,14 @@ Interpreter.  It is responsible for the lexical parsing of the input text,
 the application of the grammar structure, and the building of an internal
 representation of the BeanShell script file called an "abstract syntax tree" 
 (AST).
-<p/>
+
 
 The Parser just analyzes the language syntax.  It knows only how to parse the 
 structure of the language - it does not interpret names, or execute methods 
 or commands.  You can use the Parser directly if you have a need to 
 analyze the structure of BeanShell scripts or Java methods and statements
 in general.
-<p/>
+
 
 <h2>Validating Scripts With bsh.Parser</h2>
 
@@ -25,18 +25,18 @@ java bsh.Parser [ -p ] file [ file ] [ ... ]
 ```
 
 The -p option causes some of the abstract syntax to be printed.
-<p/>
+
 
 The parser will detect any syntax errors in the script and print an error.
 Note again that names, imports, and string evaluations are analyzed only for
 syntax - not content or meaning.
-<p/>
+
 
 <h2>Parsing and Performance</h2>
 
 It is useful to have a high level understanding how BeanShell works
 with scripts to understand performance issues.
-<p/>
+
 
 The first time a script is read or sourced into an interpreter, 
 BeanShell uses the parser to parse the script internally to an AST.
@@ -49,7 +49,7 @@ This execution of the ASTs is generally much faster than the original parsing
 of the text of the method.  It is really only limited by the speed of the
 application calls that it is making, the speed of the Java reflection API,
 and the efficiency of the implementation of the structures in BeanShell.
-<p/>
+
 
 When parsing "line by line" through a BeanShell script the ASTs are routinely
 executed and then thrown away.  However the case of a BeanShell method
@@ -57,7 +57,7 @@ declaration is different.  A BeanShell method is parsed only once: when it
 is declared in the script.  It is then stored in the namespace like any
 variable.  Successive invocations of the method execute the ASTs again, but
 do not re-parse the original text.
-<p/>
+
 
 This means that successive calls to the same scripted method are as fast
 as possible - much faster than re-parsing the script each time.  
@@ -101,7 +101,7 @@ while( !(eof=parser.Line()) ) {
 
 To learn more about the abstract syntax tree please download the source
 distribution and consult the source documentation.
-<p/>
+
 
 <tip>
 The BshDoc bshdoc.bsh script uses the parser to extract method signatures

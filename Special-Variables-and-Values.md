@@ -3,10 +3,10 @@
 
 In addition to the scope modifiers: 'this', 'super', 'global', BeanShell
 supports a number of pre-defined system variables, "magic" values, and methods.
-<p/>
+
 
 <em>Special Values</em>
-<p/>
+
 <ul>
 <li><strong>$_</strong> - In interactive mode only, the value of the last
 expression evaluated.  The strange construct for this is drawn from Perl,
@@ -56,7 +56,7 @@ interpreter running in an interactive mode</li>
 interpreter has an input stream or whether is it only serving as an engine 
 for eval() operations (e.g. for embedded use).</li>
 </ul>
-<p/>
+
 
 <note>
 The choice of "bsh" for the root system object name was somewhat unfortunate
@@ -70,7 +70,7 @@ BeanShell scripts (e.g. bsh.Interpreter) you must first import them, e.g.:
 </note>
 
 <h2>Special Members of 'this' type References</h2>
-<p/>
+
 
 'this' type references have several "magic" members:  
 
@@ -96,13 +96,13 @@ representing the "call stack" up to the current method context.
 See "Advanced Topics".</li>
 
 </ul>
-<p/>
+
 
 These magic references are primarily used by BeanShell commands. 
-<p/>
+
 
 <h2>Undefined Variables</h2>
-<p/>
+
 You can test to see if a variable is defined using the special value 
 <b>void</b>.  For example:
 
@@ -125,7 +125,7 @@ a == void;  // true
 Users may set the command line prompt string for use in interactive mode 
 by setting the value of the variable bsh.prompt or by defining the scripted
 method (or command) getBshPrompt().  
-<p/>
+
 
 If the command or method getBshPrompt() is defined it will be called to
 get a string to display as the user prompt.  For example, one could
@@ -140,6 +140,6 @@ The default getBshPrompt() command returns the value of the variable
 bsh.prompt if it is defined or the string "bsh % " if not.  If the
 getBshPrompt() method or command does not exist, throws an exception, or does
 not return a String, a default prompt of "bsh % " will be used.
-<p/>
+
 
 

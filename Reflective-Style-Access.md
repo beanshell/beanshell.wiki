@@ -5,7 +5,7 @@ The following examples show how to work with BeanShell methods dynamically
 from within scripts, using the equivalent of reflective style access in Java.
 This is an advanced topic primarily of interest to developers who wish to
 do tight integration of BeanShell scripts with their application environment.
-<p/>
+
 
 <h2>eval()</h2>
 
@@ -69,7 +69,7 @@ The previous section showed how to invoke a method by name when we know
 the argument types.  Of course, in general we'd like to be able to find out
 what methods are defined in the current script or to look up a method by
 its signature.
-<p/>
+
 
 You can get "handles" to all of the methods defined in a context using the 
 namespace getMethods() method.  
@@ -92,7 +92,7 @@ print ( this.namespace.getMethods() );
 ```
 
 We'll talk about what you can do with a BshMethod in a moment.
-<p/>
+
 
 Alternately, you can use the namespace getMethod() method to search 
 for a specific method signature.  The method signature is a set of argument 
@@ -119,7 +119,7 @@ had been overloaded forms of bar() getMethod() would have located the most
 specific one according to the standard Java method resolution rules 
 (JLS 15.11.2).
 The result of the lookup is a bsh.BshMethod object, as before.
-<p/>
+
 
 <h2>BshMethod</h2>
 
@@ -134,7 +134,7 @@ Class returnType = bshMethod.getReturnType();
 
 To invoke the BshMethod, call its invoke() method, passing an array of 
 arguments, an interpreter reference, and a "callstack" reference.
-<p/>
+
 
 ```java
 // invoke the method with arg
@@ -146,7 +146,7 @@ For the
 interpreter and callstack references you can simply pass along the current
 context's values via 'this.interpreter' and 'this.callstack', as we did
 above.  The arguments array may be null or empty for no arguments.
-<p/>
+
 
 
 

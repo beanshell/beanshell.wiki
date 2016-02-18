@@ -23,7 +23,7 @@ print("foo");
 
 The above trick presumes that /bin/true exists on your system and that //bin is
 the same as /bin.  The // causes BeanShell to ignore the line.
-<p/>
+
 
 The above has been tested on Solaris.  It does not seem to work under Cygwin.
 

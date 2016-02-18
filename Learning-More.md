@@ -6,7 +6,7 @@ more about BeanShell you are highly encouraged to download the source and
 build it (using the Ant build file).  Even if you don't consider yourself
 a developer, you can learn a lot from the source distribution by looking
 at the implementation of the standard BeanShell commands and the test suite.
-<p/>
+
 
 Almost all of the built-in BeanShell commands are simply scripts
 stored in the BeanShell JAR file under the path "bsh/commands".  
@@ -14,7 +14,7 @@ A good way to familiarize yourself with more of BeanShell is to take a look
 at those commands.  Simply unpack bsh/commands/*.bsh from the JAR file.
 The BeanShell test suite consists of many BeanShell scripts that exercise
 all parts of the language.
-<p/>
+
 
 In addition to the mailing list and mailing list archives, an important
 source of information is the "recent changes" file supplied with the source
@@ -30,7 +30,7 @@ some way for you to help.  If you are a developer, there is always work
 (sometimes boring, sometimes not) to be done.  If you are not a developer
 you may still be able to help by writing new tests for the test suite, or
 working on the documentation, web site, tutorials or examples.
-<p/>
+
 
 Here are some things that we can always use help with:
 

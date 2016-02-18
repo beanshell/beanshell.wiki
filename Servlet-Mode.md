@@ -7,14 +7,14 @@ _BshServlet and Servlet Mode Scripting_
 scripts inside of an application server or servlet container.  BshServlet
 accepts BeanShell scripts via the `POST` method, evaluates them capturing output
 (optionally including standard out and standard error) and returns the results.
-<p/>
+
 
 BshServlet has a simple form based interface for interactive experimentation
 (analogous to the remote server mode).  But more generally you can send
 standalone BeanShell scripts from the command line to the BshServlet for
 evaluation using the `bsh.Remote` launcher.  bsh.Remote complements
 bsh.Interpreter and `bsh.Console` as a launch point for BeanShell.
-<p/>
+
 
 <tip>
 You may find `BshServlet` useful for writing unit tests that must run inside an
@@ -109,11 +109,11 @@ java bsh.Remote http://localhost:8080/bshservlet/eval test1.bsh
 
 You can execute remote scripts programmatically using the static method
 `bsh.Remote.eval()`.
-<p/>
+
 
 If bsh.Remote can parse the return value as an integer it will
 return it as the exit status to the command line.  
-<p/>
+
 
 <h2>The Script Environment</h2>
 

@@ -9,10 +9,10 @@ remote VM.
 With remote server mode activated you can literally telnet into the running
 application and type commands at the BeanShell shell prompt.  Or, even better,
 you can use any web browser to bring up a remote GUI console.
-<p/>
 
 
-<p/>
+
+
 <center>
 <table width="90%" border="1" cellpadding="5">
 <tr><td>
@@ -26,7 +26,7 @@ is an issue.
 </td></tr>
 </table>
 </center>
-<p/>
+
 
 To enable remote access simply issue the BeanShell server() command, specifying
 a base port number:
@@ -40,7 +40,7 @@ server(1234);
 At this point BeanShell will run two services: a tiny HTTP server on the
 port you specified and the BeanShell telnet session server on the next port
 (the port you specified + 1).
-<p/>
+
 
 <h2>Web Browser Access</h2>
 
@@ -48,7 +48,7 @@ After starting the server you can connect your web browser to the port
 you specified.   BeanShell will respond by sending an HTML page offering
 you a choice of the Swing based JConsole or the older AWTConsole.  You
 may choose whichever is appropriate for your web browser.
-<p/>
+
 
 You can skip this decision page by hitting one of the following URLs directly:
 
@@ -67,10 +67,10 @@ Minmal (old) AWT based Console page
 The httpd server then serves the remote console applet.
 When it starts you will have a BeanShell session that looks like the
 regular console, but is connected to the remote BeanShell VM.
-<p/>
+
 
 <img src="images/remoteconsole.png"/>
-<p/>
+
 
 You can open as many sessions into that VM as you like in this way, but
 note that unlike the BeanShell desktop environment -
@@ -81,7 +81,7 @@ You are effectively working in the same interpreter instance for all
 connections.  This is intended as a feature, as the primary usefulness of
 this mode is for debugging.  You can set variables and access components
 across many sessions.
-<p/>
+
 
 <h2>Example</h2>
 
@@ -121,7 +121,7 @@ telnet &lt;myhost&gt; &lt;port+1&gt;
 Note that this command line is not very friendly.  In particular it does not
 respond to gratuitous newlines with a new prompt (as the text only
 Interpreter command line does).
-<p/>
+
 
 <em>
 At the time of this writing there is no explicit way to close a session.

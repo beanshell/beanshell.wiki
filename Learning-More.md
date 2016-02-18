@@ -8,6 +8,7 @@ at the implementation of the standard BeanShell commands and the test suite.
 
 Almost all of the built-in BeanShell commands are simply scripts
 stored in the BeanShell JAR file under the path "bsh/commands".  
+
 A good way to familiarize yourself with more of BeanShell is to take a look 
 at those commands.  Simply unpack bsh/commands/*.bsh from the JAR file.
 The BeanShell test suite consists of many BeanShell scripts that exercise
@@ -32,34 +33,35 @@ working on the documentation, web site, tutorials or examples.
 
 Here are some things that we can always use help with:
 
-<ul>
-<li><strong>Tests for the test suite</strong> - We need more tests!  
+### Tests for the test suite
+
+We need more tests!  
 BeanShell relies heavily on its test suite to guarantee that changes don't
 break subtle aspects of the language.  Often tests are added for specific
 bug cases (Developers: please add a test for any bug you fix!).  But it would
 be best if tests were generalized to cover all of the "corner cases" too.</li>
 
-<li><strong>Bug fixes</strong> - Check the bugs list at the sourceforge site and dig into
-the code.  Some bug fixes are easy, some are deep.  Feel free to contact
-me (pat@pat.net) directly if you want help getting started on an issue.</li>
+### Bug fixes
 
-<li>
-<strong>Docs</strong> - We can always use articles, documentation and examples.
-</li>
+Check the [issues](https://github.com/beanshell/beanshell/issues) and dig into
+[the BeanShell code](https://github.com/beanshell/beanshell).  Some bug fixes are easy, some are deep.  Feel free to comment on the issue you want help getting started.</li>
 
-<li>
-<strong>Integration and third party tools</strong> - Have you integrated
+
+### Docs
+We can always use articles, documentation and examples. Feel free to update and add to the [Beanshell wiki](https://github.com/beanshell/beanshell/wiki).
+
+### Integration and third party tools
+
+Have you integrated
 BeanShell into another tool or environment?  Let us know and we'll link
 to your site.
-</li>
 
-<li>
-<strong>Feedback from the World</strong> - Despite BeanShell's relative
+
+### Feedback from the World
+
+Despite BeanShell's relative
 popularity you would be amazed at how little information we have about 
 who is using the tool and how.   If you are using it or you know people using 
 it please let us know!
-</li>
-
-</ul>
 
 

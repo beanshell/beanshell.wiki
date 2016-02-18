@@ -1,7 +1,7 @@
 BeanShell commands appear to the user as pre-defined methods such as
 `print()`, `load()`, or `save()`.
 
-BeanShell Commands can be implemented as scripted methods or compiled Java
+[BeanShell Commands](Commands) can be implemented as scripted methods or compiled Java
 classes which are dynamically loaded on demand from the classpath.
 We'll talk about adding your own commands in the next section "Adding BeanShell Commands".
 

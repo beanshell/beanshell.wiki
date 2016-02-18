@@ -1,8 +1,8 @@
 # BeanShell FAQ
 
-	Authors:
-* Pat Niemeyer(pat@pat.net)
-* Daniel Leuck(dan@econtix.com)
+	
+**Authors:**
+Pat Niemeyer(pat@pat.net), Daniel Leuck(dan@econtix.com)
 
 <ul>
 <li>

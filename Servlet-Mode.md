@@ -1,72 +1,63 @@
 
-<name filename="servletmode">BshServlet and Servlet Mode Scripting</name>
+_BshServlet and Servlet Mode Scripting_
 
 <img src="images/servletmode.png"/>
-<br CLEAR="ALL"/>
 
-BshServlet is a simple servlet that can be used to evaluate BeanShell
+`BshServlet` is a simple servlet that can be used to evaluate BeanShell
 scripts inside of an application server or servlet container.  BshServlet
-accepts BeanShell scripts via the POST method, evaluates them capturing output
+accepts BeanShell scripts via the `POST` method, evaluates them capturing output
 (optionally including standard out and standard error) and returns the results.
 <p/>
 
 BshServlet has a simple form based interface for interactive experimentation
 (analogous to the remote server mode).  But more generally you can send
 standalone BeanShell scripts from the command line to the BshServlet for
-evaluation using the bsh.Remote launcher.  bsh.Remote complements
-bsh.Interpreter and bsh.Console as a launch point for BeanShell.
+evaluation using the `bsh.Remote` launcher.  bsh.Remote complements
+bsh.Interpreter and `bsh.Console` as a launch point for BeanShell.
 <p/>
 
 <tip>
-You may find BshServlet useful for writing unit tests that must run inside an
+You may find `BshServlet` useful for writing unit tests that must run inside an
 application server environment.  In this mode BshServlet can be used
 in the same way as or in combination with the Jakarta project's cactus.
 </tip>
 
 <h2>Deploying BshServlet</h2>
 
-To test drive BshServlet you can grab one of the following sample application
-WAR files here:
+To test drive `BshServlet` you can grab one of the following sample application
+WAR files from the [current release](https://github.com/beanshell/beanshell/releases)
+(the links below might be outdated)
 
-<ul>
-<li><a href="http://www.beanshell.org/bshservlet.war">
-http://www.beanshell.org/bshservlet.war</a></li>
-<li>
-<a href="http://www.beanshell.org/bshservlet-wbsh.war">
-http://www.beanshell.org/bshservlet-wbsh.war</a>
-<em>Rename this file to "bshservlet.war" for use.</em>
-</li>
-</ul>
+* [bshservlet.war](https://github.com/beanshell/beanshell/releases/download/2.0b6/bshservlet.war)
+* [bshservlet-wbsh.war](https://github.com/beanshell/beanshell/releases/download/2.0b6/bshservlet-wbsh.war) (Rename this file to `bshservlet.war` for use)
 
-<tip>
-A WAR file is a Web Application Archive.  It is a JAR file containing HTML,
-images, servlets, and configuration files comprising a complete web
-application.  Web applications can usually be deployed to a servlet container by
-simply dropping the WAR file into a special directory.
-</tip>
 
-The first file, bshservlet.war, assumes that BeanShell has been installed in
+> **Tip**:
+> A WAR file is a Web Application Archive.  It is a JAR file containing HTML,
+> images, servlets, and configuration files comprising a complete web
+> application.  Web applications can usually be deployed to a servlet container by
+> simply dropping the WAR file into a special directory.
+
+
+The first file, `bshservlet.war`, assumes that BeanShell has been installed in
 your application server's classpath.  It includes only the web.xml file
 necessary to deploy an instance of the test servlet and an index.html README
 file.  
 
-<note>
-To install BeanShell in the Tomcat server classpath place the bsh.jar file in
-common/lib.  To use BeanShell in Weblogic you must upgrade its version of the
-package.  See <a href="weblogic.html">Upgrading BeanShell in Weblogic</a>
-(http://www.beanshell.org/weblogic.html).
-</note>
+> **Note**: To install BeanShell in the Tomcat server classpath place the bsh.jar file in
+> `common/lib`.  To use BeanShell in Weblogic you must upgrade its version of the
+> package.  See <a href="weblogic.html">Upgrading BeanShell in Weblogic</a>
+> (http://www.beanshell.org/weblogic.html).
 
-The second WAR, bshservlet-wbsh.war, includes a copy of the BeanShell
+
+The second WAR, `bshservlet-wbsh.war`, includes a copy of the BeanShell
 application bsh.jar inside the WAR's lib directory.  This WAR includes
 everything you need to just drop the WAR into an application server.  
 
-<note>
-Using bshservlet-wbsh.war will still *not* work in Weblogic 6.x unless
-you upgrade Weblogic's internal version of BeanShell first.  
-See <a href="weblogic.html">Upgrading BeanShell in Weblogic</a>.
-(http://www.beanshell.org/weblogic.html).
-</note>
+> **Note**: Using bshservlet-wbsh.war will still *not* work in Weblogic 6.x unless
+> you upgrade Weblogic's internal version of BeanShell first.  
+> See <a href="weblogic.html">Upgrading BeanShell in Weblogic</a>.
+> (http://www.beanshell.org/weblogic.html).
 
 To use the servlet for testing your own applications you will probably want to
 deploy an instance of the test servlet in your WAR file.  This will allow
@@ -76,7 +67,7 @@ is included in the standard BeanShell distribution, all that is necessary to
 do this is to include bsh.jar and add an entry to your wegapp's web.xml file.  
 Here is an example:
 
-```java<![CDATA[
+```xml
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!DOCTYPE web-app
     PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
@@ -94,40 +85,33 @@ Here is an example:
     </servlet-mapping>
 
 </web-app>
-]]>```
+```
 
 The above example deploys an instance of BshServlet under the name "/eval".
 The full path to the servlet will then depend on the name given to the
 webapp WAR file.  For example if the above appears in a WAR file named
-"myapp.war" then the path would be:
-
-```java
-http://localhost/myapp/eval
-```
+`myapp.war` then the path would be http://localhost:8080/myapp/eval
 
 <h2>Running Scripts</h2>
 
 After deploying the servlet, test it by fetching the default page with
-your web browser.
+your web browser, e.g. http://localhost:8080/bshservlet/eval
 
-```java
-http://localhost/bshservlet/eval
-```
 
 You can use the servlet interactively through the form that it generates, or,
 more importantly, through the command line launcher bsh.Remote.
 bsh.Remote accepts a URL for a target bsh interpreter
 and one or more file names to send to that server, printing the results.  
 
-```java
-  java bsh.Remote http://localhost/bshservlet/eval test1.bsh
+```sh
+java bsh.Remote http://localhost:8080/bshservlet/eval test1.bsh
 ```
 
 You can execute remote scripts programmatically using the static method
-bsh.Remote.eval().
+`bsh.Remote.eval()`.
 <p/>
 
-If bsh.Remote can parse the retun value as an integer it will
+If bsh.Remote can parse the return value as an integer it will
 return it as the exit status to the command line.  
 <p/>
 
@@ -135,13 +119,10 @@ return it as the exit status to the command line.
 
 Scripts have access to the servlet environment through two predefined variables:
 
-<ul>
-<li>bsh.httpServletRequest</li>
-<li>bsh.httpServletResponse</li>
-</ul>
+* `bsh.httpServletRequest`
+* `bsh.httpServletResponse`
 
-which are the standard servlet request and response objects, respectively.
-<p/>
+..which are the standard servlet request and response objects, respectively.
 
 When set to "raw" output mode via the forms interface or servlet parameter
 (described in the next section) the script is expected to generate the
@@ -150,12 +131,12 @@ can have your script generate HTML or other output to be consumed by the client.
 
 For example:
 
-```java<![CDATA[
+```java
 // Server side script generates HTML response page
 bsh.httpServletResponse.setContentType("text/html");
 out = bsh.httpServletResponse.getWriter();
 out.println("<html><body><h1>Hello World!</h1></body></html>");
-]]>```
+```
 
 More generally, you can use the httpServletRequest to get access to the
 server environment such as the servlet session object.  You can also access

@@ -7,11 +7,11 @@ can revisit the topic of variable scope and scope modifiers.
 
 <h2>'this', 'super', and 'global'</h2>
 
-In the "Scripted Methods" section we described the use of 'super' to refer to a 
+In the "Scripted Methods" section we described the use of 'super' to refer to a
 method's parent scope (the scope in which the method is defined).  
-And in the previous section we talked 
+And in the previous section we talked
 about super's brother 'this', which refers to the current method's scope,
-allowing us to think of a method scope as an object.  Now we can see how 
+allowing us to think of a method scope as an object.  Now we can see how
 these concepts are related.  Any method scope, and indeed the 'global' scope,
 can be thought as an object context. A scripted object can be thought of as
 encapsulated in a parent scope that determines its "environment" - its inherited
@@ -19,8 +19,8 @@ variables and methods.
 <p/>
 
 The references 'this', 'super', and 'global' are really the same
-kind of reference - references to BeanShell method contexts, which can 
-be used as scripted objects.  From here on We'll refer to 'this', 
+kind of reference - references to BeanShell method contexts, which can
+be used as scripted objects.  From here on We'll refer to 'this',
 'super', 'global', and any other reference to a scripted object context in
 general as a <em>'this' type reference</em>.
 <p/>
@@ -48,13 +48,13 @@ which foo is defined.
 
 The scope modifier 'global' allows you to always refer to the top-most
 scope.  In the previous note you can see that the top level script context
-is called "global" and that it appears again as the 'super' of our foo() 
+is called "global" and that it appears again as the 'super' of our foo()
 method.  The global context is always the top scope of the script.  
 It is the global namespace of the current interpreter.  Referring
 to 'super' from the top scope simply returns the same 'global' again.  
 
 ```java
-  global.foo = 42; 
+  global.foo = 42;
 ```
 
 Global variables are not special in any way.  Their visibility derives simply
@@ -75,16 +75,16 @@ foo() {
     bar();
     print( dataholder.value );
 }
-    
+
 ```
 
 In the above example we used a global object to hold some state, rather than
-putting the 'value' variable directly in the global scope. 
+putting the 'value' variable directly in the global scope.
 
 <tip>
 In the above example we used the BeanShell object() command to create an
 "empty" BeanShell scripted object context in which to hold some data.  The
-object() command is just a standard empty method named object() that 
+object() command is just a standard empty method named object() that
 returns 'this'.  The variable 'dataholder' above is a 'this' type reference and
 has all of the properties of any other BeanShell object scope.
 </tip>
@@ -96,7 +96,7 @@ BeanShell methods we can define the meaning of the 'synchronized' modifier
 for BeanShell methods.  Synchronized BeanShell methods behave as if they were
 in a common class by synchronizing on their common 'super' reference object.
 For example, in the four cases in the following example, synchronization occurs
-on the same Java object.  That object is the 'this' type reference of the 
+on the same Java object.  That object is the 'this' type reference of the
 global scope (a Beanshell object of type bsh.This):
 
 ```java
@@ -107,9 +107,6 @@ synchronized ( this ) { }     // synchronized block
 synchronized int foo () { }   // synchronized method foo()
 synchronized int bar () { }   // synchronized method bar()
 int gee() {
-	synchronized( super ) { }  // synchronized blockinside gee() 
+	synchronized( super ) { }  // synchronized blockinside gee()
 }
 ```
-
-
-

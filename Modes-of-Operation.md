@@ -1,6 +1,4 @@
 
-<name filename="standalonemode">Modes of Operation</name>
-
 There are currently five basic modes of operation for running BeanShell:
 
 <ul>
@@ -19,15 +17,14 @@ environments including the Emacs JDE and the NetBeans/Forte for Java IDE.
 Please see the web site for articles and information about using BeanShell
 within these third party tools.
 
-<h2>Standalone</h2>
+## Standalone
 
 <img src="images/scriptmode.png"/>
-<br CLEAR="ALL"/>
+
 
 You can use BeanShell to run scripts from the command line or enter
 statements interactively by starting the bsh.Interpreter class.
 (See "Quickstart" for instructions on adding BeanShell to your classpath.)
-
 
 ```java
  java bsh.Interpreter [ filename ] [ arg ] [ ... ]  // Run a script file
@@ -94,10 +91,10 @@ desktop mode that offers a number conveniences like command line history,
 cut &amp; paste, and tools for interactive use such as a simple classbrowser.  
 We'll talk about the GUI in "The BeanShell Desktop" later.  
 
-<tip>
+> **Tip**:
 The BeanShell GUI is comprised mostly of a set of BeanShell scripts supplied
 in the JAR file and launched by the BeanShell desktop() command.
-</tip>
+
 
 However BeanShell can also be run interactively in plain text on the command
 line.  
@@ -112,9 +109,8 @@ that some shells, such as the Windows environment, do command line history
 and editing automatically - providing these features for BeanShell.
 
 
-<tip>
+> **Tip**:
 You can exit from an interactive shell by typing Control-D.
-</tip>
 
 The return statement is ignored in interactive mode (it does not exit the
 shell).

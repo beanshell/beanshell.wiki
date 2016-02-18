@@ -16,11 +16,10 @@ evaluation using the `bsh.Remote` launcher.  bsh.Remote complements
 bsh.Interpreter and `bsh.Console` as a launch point for BeanShell.
 
 
-<tip>
+> **Tip**:
 You may find `BshServlet` useful for writing unit tests that must run inside an
 application server environment.  In this mode BshServlet can be used
 in the same way as or in combination with the Jakarta project's cactus.
-</tip>
 
 <h2>Deploying BshServlet</h2>
 

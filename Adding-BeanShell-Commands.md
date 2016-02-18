@@ -1,20 +1,20 @@
 
 
-BeanShell Commands are scripted methods or compiled Java classes which are 
+BeanShell Commands are scripted methods or compiled Java classes which are
 dynamically loaded from the classpath to implement a method.
 All of the standard commands we discuss in this manual live in the BeanShell
 JAR file under the path /bsh/commands.
 
 
-Adding to the set of "prefab" commands supplied with BeanShell is as easy as 
-writing any other BeanShell methods.  You simply have to place your 
+Adding to the set of "prefab" commands supplied with BeanShell is as easy as
+writing any other BeanShell methods.  You simply have to place your
 script into a file named with the same name as the command and place the
 file in the classpath.  You may then "import" the commands with the
 importCommands() method.  
 
 
 Command files can be placed anywhere in the BeanShell classpath.
-You can use even use the addClassPath() or setClassPath() commands to add new 
+You can use even use the addClassPath() or setClassPath() commands to add new
 command directories or JARs containing commands to your script at any time.
 
 
@@ -24,7 +24,7 @@ For example, let's make a helloWorld() command:
 
 ```java
 // File: helloWorld.bsh
-helloWorld() { 
+helloWorld() {
     print("Hello World!");
 }
 ```
@@ -49,14 +49,14 @@ helloWorld(); // prints "Hello World!"
 ```
 
 importCommands() will accept either a "resource path" style path name or a
-Java package name.  Either one is simply converted to a resource path or 
+Java package name.  Either one is simply converted to a resource path or
 Java package name as required to load scripts or compiled BeanShell command
 classes.  A relative path (e.g. "mycommands") is turned into an absolute path
 by prepending "/".  You may import "loose" commands (like unpackaged classes)
 at the top of the classpath by importing "/".
 
-If for example you have placed BeanShell commands along with your other 
-classes in a Java package called com.xyz.utils in your classpath, you can 
+If for example you have placed BeanShell commands along with your other
+classes in a Java package called com.xyz.utils in your classpath, you can
 import those commands with:
 
 ```java
@@ -75,11 +75,11 @@ command method, e.g.:
 
 ```java
 // File: helloWorld.bsh
-helloWorld() { 
-	print("Hello World!"); 
+helloWorld() {
+	print("Hello World!");
 }
-helloWorld( String msg ) { 
-	print("Hello World: "+msg); 
+helloWorld( String msg ) {
+	print("Hello World: "+msg);
 }
 ```
 
@@ -110,7 +110,7 @@ invoke() methods for the dir() and dir(path) commands.
 /**
 	Implement dir() command.
 */
-public static void invoke( Interpreter env, CallStack callstack ) 
+public static void invoke( Interpreter env, CallStack callstack )
 {
 	String dir = ".";
 	invoke( env, callstack, dir );
@@ -119,8 +119,8 @@ public static void invoke( Interpreter env, CallStack callstack )
 /**
 	Implement dir( String directory ) command.
 */
-public static void invoke( 
-	Interpreter env, CallStack callstack, String dir ) 
+public static void invoke(
+	Interpreter env, CallStack callstack, String dir )
 {
 ...
 }
@@ -135,15 +135,15 @@ implement arbitrary behavior for commands (undefined method calls).  For
 example:
 
 ```java
-invoke( String methodName, Object [] arguments ) { 
+invoke( String methodName, Object [] arguments ) {
 	print("You invoked the method: "+ methodName );
 }
 
 // invoke() will be called to handle noSuchMethod()
-noSuchMethod("foo"); 
+noSuchMethod("foo");
 ```
 
-invoke() is called to handle any method invocations for undefined methods 
+invoke() is called to handle any method invocations for undefined methods
 within its scope.  In this case we have declared it at the global scope.
 
 
@@ -158,10 +158,10 @@ scope and subsequent calls to the command are simply handled by
 the those methods as any other scripted method.
 
 
-<note>
+> **Note**:
 Note that this means that currently scripted commands
-may only be loaded once and then they are effectively cached. 
-</note>
+may only be loaded once and then they are effectively cached.
+
 
 
 <h2>Getting the Caller Context</h2>
@@ -185,7 +185,7 @@ print( foo ); // 42
 ```
 
 It may appear that we could simply have used the 'super' modifier to accomplish
-this and in this case it would have worked.  However it would not have been 
+this and in this case it would have worked.  However it would not have been
 correct in general because the 'super' of fooSetter() always points to the same
 location - the scope in which it was defined.   We would like fooSetter() to
 set the variable in whatever scope it was called from.
@@ -205,7 +205,7 @@ foo();
 But this is not always the case, as for bar() in the following example:
 
 ```java
-foo() { 
+foo() {
     bar() { ... }
     ...
 }
@@ -214,8 +214,8 @@ foo() {
 fooObject.bar();
 ```
 
-The special "magic" field reference: 'this.caller' makes it possible 
-to reach the context of whomever called bar().  The 'this.caller' reference 
+The special "magic" field reference: 'this.caller' makes it possible
+to reach the context of whomever called bar().  The 'this.caller' reference
 always refers to the calling context of the current method context.
 
 ![UML call scopes of foo/bar](images/caller.png)
@@ -225,11 +225,11 @@ scope access via 'this.caller'.
 
 
 This is very useful in writing BeanShell commands.  
-BeanShell command methods are always loaded into the global 
-scope.  If you refer to 'super' from your command you will simply 
-get 'global'.  Often it is desirable to write commands that explicitly have 
+BeanShell command methods are always loaded into the global
+scope.  If you refer to 'super' from your command you will simply
+get 'global'.  Often it is desirable to write commands that explicitly have
 side effects in the caller's scope.  The ability to do so makes it possible to
-write new kinds of commands that have the appearance of being "built-in" 
+write new kinds of commands that have the appearance of being "built-in"
 to the language.  
 
 
@@ -252,7 +252,7 @@ eval( String text ) {
 }
 ```
 
-As a novelty, you can follow the call chain further back if you want to 
+As a novelty, you can follow the call chain further back if you want to
 by chaining the '.caller' reference, like so:
 
 ```java
@@ -271,11 +271,11 @@ powerful tool.  But what happens when one command calls another command that
 intends to do this?  That would leave the side effects in the first command's
 context, not it's original caller.  Fortunately this doesn't come up all that
 often.  But there is a general way to solve this problem.
-That is to use the powerful 
+That is to use the powerful
 setNameSpace() method to "step into" the caller's context.  After that we may
 set variables and call methods exactly as if we were in the caller's context
 (because we are).  If all commands did this there would be no need to use the
-this.caller reference explicitly (indeed, we may make it idiomatic for all 
+this.caller reference explicitly (indeed, we may make it idiomatic for all
 commands to do this in the future).  
 
 
@@ -288,7 +288,7 @@ myCommand() {
 }
 ```
 
-You can try out the setNameSpace() command with arbitrary object scope's 
+You can try out the setNameSpace() command with arbitrary object scope's
 as well.  For example:
 
 ```java
@@ -304,7 +304,7 @@ setNameSpace( object.namespace );
 a=1;
 b=2;
 
-// step back 
+// step back
 setNameSpace( savedNameSpace );
 
 print( object.a ); // 1
@@ -322,7 +322,7 @@ The most important use for this is in support of the ability to write an
 assert() method for unit tests that automatically prints the assertion text.
 
 ```java
-assert( boolean condition ) 
+assert( boolean condition )
 {
     if ( condition )
         print( "Test Passed..." );
@@ -376,7 +376,7 @@ absfilename = pathToFile( filename );
 
 When working with path names you can generally just use forward slashes
 in BeanShell.  Java localizes forward slashes to the appropriate value
-under Windows environments.  If you must use backslashes remember to 
+under Windows environments.  If you must use backslashes remember to
 escape them by doubling them:
 
 ```java
@@ -388,7 +388,7 @@ dir("c:\\Windows"); // ok
 <h2>Working With Class Identifiers</h2>
 
 You may have noticed that certain BeanShell commands such as javap(),
-which(), and browseClass() which take a class as an argument can accept any 
+which(), and browseClass() which take a class as an argument can accept any
 type of argument, including a plain Java class identifier.  For example,
 all of the following are legal:
 
@@ -399,9 +399,9 @@ javap( "java.util.Date" ); // Uses string name of class
 javap( java.util.Date );  // Use plain class identifier
 ```
 
-In the last case above we used the plain Java class identifier 
+In the last case above we used the plain Java class identifier
 java.util.Date.  In Beanshell this resolves to a bsh.ClassIdentifier
-reference.  You can get the class represented by a ClassIdentifier using the 
+reference.  You can get the class represented by a ClassIdentifier using the
 Name.identifierToClass() method.  Here is an example of how to work
 with all of the above, converting the argument to a class type:
 
@@ -430,17 +430,17 @@ of Java and can be created for all composite types including arrays.
 
 The BeanShell CollectionManager is used to get a BshIterator for an interable
 object or array.  It is a dynamically loaded extension, so it provides support
-for the java.util.Collections API when available, but does not break 
+for the java.util.Collections API when available, but does not break
 compatibility for Java 1.1 applications.
 
-You can use this in the implementation of BeanShell commands to iterate 
-over Enumeration, arrays, Vector, String, StringBuffer and 
+You can use this in the implementation of BeanShell commands to iterate
+over Enumeration, arrays, Vector, String, StringBuffer and
 (when the java.util.collections API is present) Collections and Iterator.
 
 
 ```java
 cm = CollectionManager.getCollectionManager();
-if ( cm.isBshIterable( myObject ) ) 
+if ( cm.isBshIterable( myObject ) )
 {
 	BshIterator iterator = cm.getBshIterator( myObject );
 	while ( iterator.hasNext() )

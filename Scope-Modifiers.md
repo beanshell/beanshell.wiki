@@ -1,5 +1,4 @@
 
-<name filename="scope">Scope Modifiers</name>
 
 Now that we've seen how methods can be nested and treated as objects, we
 can revisit the topic of variable scope and scope modifiers.

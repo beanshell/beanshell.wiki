@@ -1,7 +1,6 @@
+# Reflective Style Access to Scripted Methods
 
-<name filename="reflectivestyle" >Reflective Style Access to Scripted Methods</name>
-
-The following examples show how to work with BeanShell methods dynamically 
+The following examples show how to work with BeanShell methods dynamically
 from within scripts, using the equivalent of reflective style access in Java.
 This is an advanced topic primarily of interest to developers who wish to
 do tight integration of BeanShell scripts with their application environment.
@@ -9,8 +8,8 @@ do tight integration of BeanShell scripts with their application environment.
 
 <h2>eval()</h2>
 
-The simplest form of reflective style access to scripts is through the 
-eval() command.  With eval() you can evaluate any text just as if it had 
+The simplest form of reflective style access to scripts is through the
+`eval()`` command.  With eval() you can evaluate any text just as if it had
 appeared in the current scope.  For example:
 
 ```java
@@ -18,9 +17,9 @@ eval("a=5;");
 print( a ); // 5
 ```
 
-So, if you know the signature (argument types) of a method you wish to work 
-with you can simply construct a method call as a string and evaluate it 
-with eval() as in the following:
+So, if you know the signature (argument types) of a method you wish to work
+with you can simply construct a method call as a string and evaluate it
+with `eval()` as in the following:
 
 ```java
 // Declare methods foo() and bar( int, String )
@@ -51,14 +50,14 @@ We'll talk about more powerful forms of method lookup in a moment.
 
 <h2>invokeMethod()</h2>
 
-You can explicitly invoke a method by name with arguments through a 'this' 
+You can explicitly invoke a method by name with arguments through a 'this'
 type reference using the invokeMethod() method:
 
 ```java
 this.invokeMethod( "bar", new Object [] { new Integer(5), "stringy" } );
 ```
 
-Arguments are passed as an array of objects.  Primitive types must be 
+Arguments are passed as an array of objects.  Primitive types must be
 wrapped in their appropriate wrappers.
 BeanShell will select among overloaded methods using the standard Java
 method resolution rules.  (JLS 15.11.2).
@@ -71,7 +70,7 @@ what methods are defined in the current script or to look up a method by
 its signature.
 
 
-You can get "handles" to all of the methods defined in a context using the 
+You can get "handles" to all of the methods defined in a context using the
 namespace getMethods() method.  
 getMethods() returns an array of bsh.BshMethod objects,
 which are wrappers for the internally parsed representation of BeanShell
@@ -94,8 +93,8 @@ print ( this.namespace.getMethods() );
 We'll talk about what you can do with a BshMethod in a moment.
 
 
-Alternately, you can use the namespace getMethod() method to search 
-for a specific method signature.  The method signature is a set of argument 
+Alternately, you can use the namespace getMethod() method to search
+for a specific method signature.  The method signature is a set of argument
 types represented by an array of Classes:
 
 ```java
@@ -108,15 +107,14 @@ bshMethod = this.namespace.getMethod( name, signature );
 print("Found method: "+bshMethod);
 ```
 
-<tip>
+> **Tip**:
 The Java reflection API uses special class values to represent primitive types
 such as int, char, an boolean.  These types are static fields in the respective
 primitive wrapper classes.  e.g. Integer.TYPE, Character.TYPE, Boolean.TYPE.
-</tip>
 
 In the above snippet we located the bar() method by its signature.  If there
 had been overloaded forms of bar() getMethod() would have located the most
-specific one according to the standard Java method resolution rules 
+specific one according to the standard Java method resolution rules
 (JLS 15.11.2).
 The result of the lookup is a bsh.BshMethod object, as before.
 
@@ -132,13 +130,13 @@ Class [] types = bshMethod.getArgumentTypes();
 Class returnType = bshMethod.getReturnType();
 ```
 
-To invoke the BshMethod, call its invoke() method, passing an array of 
+To invoke the BshMethod, call its invoke() method, passing an array of
 arguments, an interpreter reference, and a "callstack" reference.
 
 
 ```java
 // invoke the method with arg
-bshMethod.invoke( new Object [] { new Integer(1), "blah!" }, 
+bshMethod.invoke( new Object [] { new Integer(1), "blah!" },
     this.interpreter, this.callstack );
 ```
 
@@ -154,10 +152,7 @@ above.  The arguments array may be null or empty for no arguments.
 
 Why would anyone want to do this?  Well, perhaps you are sourcing a script
 created by a user and want to automatically begin using methods that they
-have defined.  Perhaps the user is allowed to define methods to take control 
+have defined.  Perhaps the user is allowed to define methods to take control
 of various aspects of your application.  With the tools we've described
 in this section you can list the methods they have defined and invoke
 them dynamically.
-
-
-

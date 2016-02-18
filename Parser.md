@@ -1,23 +1,22 @@
+# The BeanShell Parser
 
-<name filename="parser">The BeanShell Parser</name>
-
-This BeanShell parser class bsh.Parser is used internally by the BeanShell
+This BeanShell parser class `bsh.Parser` is used internally by the BeanShell
 Interpreter.  It is responsible for the lexical parsing of the input text,
 the application of the grammar structure, and the building of an internal
-representation of the BeanShell script file called an "abstract syntax tree" 
+representation of the BeanShell script file called an "abstract syntax tree"
 (AST).
 
 
-The Parser just analyzes the language syntax.  It knows only how to parse the 
-structure of the language - it does not interpret names, or execute methods 
-or commands.  You can use the Parser directly if you have a need to 
+The Parser just analyzes the language syntax.  It knows only how to parse the
+structure of the language - it does not interpret names, or execute methods
+or commands.  You can use the Parser directly if you have a need to
 analyze the structure of BeanShell scripts or Java methods and statements
 in general.
 
 
 <h2>Validating Scripts With bsh.Parser</h2>
 
-You can use the Parser class from the command line to do basic structural 
+You can use the Parser class from the command line to do basic structural
 validation of BeanShell files without actually executing them. e.g.
 
 ```java
@@ -38,14 +37,14 @@ It is useful to have a high level understanding how BeanShell works
 with scripts to understand performance issues.
 
 
-The first time a script is read or sourced into an interpreter, 
+The first time a script is read or sourced into an interpreter,
 BeanShell uses the parser to parse the script internally to an AST.
 The AST consists of Java object representations of all of the language
-structures and objects.  The AST consists of Java classes, but is 
+structures and objects.  The AST consists of Java classes, but is
 <em>not</em> the same as compiled Java code.  When the script is "executed"
 BeanShell steps through each element of the AST and tells it to perform
 whatever it does (e.g. a variable assignment, for-loop, etc.).  
-This execution of the ASTs is generally much faster than the original parsing 
+This execution of the ASTs is generally much faster than the original parsing
 of the text of the method.  It is really only limited by the speed of the
 application calls that it is making, the speed of the Java reflection API,
 and the efficiency of the implementation of the structures in BeanShell.
@@ -79,7 +78,7 @@ i.eval("foo(args)");
 ...
 ```
 
-In the above example we defined a method called foo() which holds our 
+In the above example we defined a method called foo() which holds our
 script.  Then we executed the method repeatedly.  The foo() method was
 parsed only once: when its declaration was evaluated.  Subsequent invocations
 simply execute the AST.
@@ -103,14 +102,11 @@ To learn more about the abstract syntax tree please download the source
 distribution and consult the source documentation.
 
 
-<tip>
+> **Tip**:
 The BshDoc bshdoc.bsh script uses the parser to extract method signatures
 and comments from a BeanShell file.  Check it out for a more realistic
 example.
-</tip>
-
-<em>Note: Many components of the AST classes are not public at this time.
-Use setAccessibility(true) to access them.</em>
 
 
-
+_Note: Many components of the AST classes are not public at this time.
+Use `setAccessibility(true)`` to access them._

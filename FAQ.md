@@ -1,8 +1,8 @@
 # BeanShell FAQ
 
-	Authors:
-* Pat Niemeyer(pat@pat.net)
-* Daniel Leuck(dan@econtix.com)
+	
+**Authors:**
+Pat Niemeyer(pat@pat.net), Daniel Leuck(dan@econtix.com)
 
 <ul>
 <li>
@@ -84,7 +84,7 @@
 <hr/>
 
 
-	<a name="1">
+<a name="1">
 <h2>
 		Why is it called "BeanShell"?
 		</h2>
@@ -96,7 +96,7 @@
 		JavaBeans (editors, etc.) and make BeanShell more accessible for use
 		*as* a JavaBean. 
 		<hr/>
-	<a name="2">
+<a name="2">
 <h2>
 		How does BeanShell relate to other Java scripting languages like
 		JavaScript, Jacl, and JPython.
@@ -130,7 +130,7 @@
 		as small as possible. The core of BeanShell is currently about 135K and
 		may actually get smaller in the future.
 		<hr/>
-	<a name="3">
+<a name="3">
 <h2>
 		What is BeanShell's size?
 		</h2>
@@ -141,7 +141,7 @@
 		generated using Sun's JavaCC tool. It is possible that a more advanced
 		parser generator could reduce this size in the future. 
 		<hr/>
-	<a name="4">
+<a name="4">
 <h2>
 		What tools were used to create BeanShell?
 		</h2>
@@ -159,7 +159,7 @@
 		make bsh slightly more efficient. A future rewrite may clean up the
 		grammar. 
 		<hr/>		
-	<a name="5">
+<a name="5">
 <h2>
 		Does BeanShell reparse scripted methods on each invocation?
 		</h2>
@@ -167,7 +167,7 @@
 		No.  Scripted methods are parsed once and stored in a parse tree.
 		Reparsing can be forced by calling the source command.  
 		<hr/>
-	<a name="6">
+<a name="6">
 <h2>
 		Why does BeanShell encounter problems during deserialization of
 		primitive type (class) identifiers? / Why do I get a
@@ -185,7 +185,8 @@
 		<hr/>
 
 
-	<a name="7">
+	
+<a name="7">
 <h2>
 		Why is bsh slower executing the first few commands?
 		</h2>
@@ -201,7 +202,8 @@
 		message using its own bsh "eval" command... This gets things moving a
 		bit. 
 		<hr/>
-	<a name="8">
+	
+<a name="8">
 <h2>
 		Why is BeanShell so slow when executing certain operations such as for
 		loops?
@@ -216,7 +218,8 @@
 		<hr/>	
 
 
-	<a name="9">
+	
+<a name="9">
 <h2>
 		How can I use JConsole as an output terminal in my application?
 		</h2>
@@ -245,8 +248,9 @@
 		<p/>
 		Consult the user manual for complete details.
 		<hr/>
-	<a name="10">
-<h2>
+	
+<a name="10">
+<h2 id="10">
 		What's wrong with running the interpreter on the command line under
 		Solaris?
 		</h2>
@@ -266,7 +270,8 @@
 		Here's <a href="faqblockingio.html">a local copy</a> of one note in case
 		that disappears.
 		<hr/>	
-	<a name="11">
+	
+<a name="11">
 <h2>
 		What happened to the AWT based version of the GUI Console.
 		</h2>
@@ -277,7 +282,8 @@
 		based remote server mode and BeanShell still looks for it if nothing
 		else is available.  
 		<hr/>
-	<a name="12">
+	
+<a name="12">
 <h2>
 		How does bsh deal with multi-line statements on the command line?
 		</h2>
@@ -307,7 +313,8 @@
 		<hr/>	
 
 
-	<a name="13">
+	
+<a name="13">
 <h2>
 		Can I compile my beanshell scripts?
 		</h2>
@@ -315,7 +322,8 @@
 		Not currently but this is planned for a future release.  
 		See "The BeanShell Parser" in the user manual for related information.
 		<hr/>
-	<a name="14">
+	
+<a name="14">
 <h2>
 		Can I subclass java classes using a scripted class?
 		</h2>

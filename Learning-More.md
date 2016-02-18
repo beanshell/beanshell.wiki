@@ -1,6 +1,4 @@
 
-<name filename="more">Learning More</name>
-
 BeanShell is a simple tool but one with rapidly evolving capabilities.  To learn
 more about BeanShell you are highly encouraged to download the source and
 build it (using the Ant build file).  Even if you don't consider yourself

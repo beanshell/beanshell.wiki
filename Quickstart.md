@@ -107,7 +107,7 @@ four = (2 + 2)*2/2;
 print( foo + " = " + four );  // print() is a BeanShell command
 
 // Do a loop
-for (i=0; i&lt;5; i++)
+for (i=0; i<5; i++)
     print(i);
 
 // Pop up a frame with a button in it

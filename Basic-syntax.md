@@ -302,6 +302,15 @@ switch( dateobj )
 }
 ```
 
+<h2>Long string literals</h2>
+
+In Beanshell, the `"""` sequence is used to create a long string literal, which can span multiple lines.
+
+```java
+string = """First line
+Second line
+Third line"""
+```
 
 <h2>Auto Boxing and Unboxing</h2>
 

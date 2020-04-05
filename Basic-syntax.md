@@ -33,7 +33,7 @@ hashtable.put( "today", date );
 print( System.currentTimeMillis() );
 
 // Loop
-for (int i=0; i&lt;5; i++)
+for (int i=0; i<5; i++)
     print(i);
 
 // Pop up a frame with a button in it
@@ -74,7 +74,7 @@ hashtable.put( "today", date );
 print( System.currentTimeMillis() );
 
 // Loop
-for (i=0; i&lt;5; i++)
+for (i=0; i<5; i++)
     print(i);
 
 // Pop up a frame with a button in it
@@ -187,13 +187,13 @@ Variables declared in the for-init area of a for-loop follow the same
 rules as part of the block:
 
 ```java
-for( int i=0; i&lt;10; i++ ) {  // typed for-init variable
+for( int i=0; i<10; i++ ) {  // typed for-init variable
     j=42;
 }
 print( i ); // Error! 'i' is undefined.
 print( j ); // 42
 
-for( z=0; z&lt;10; z++ ) { }   // untyped for-init variable
+for( z=0; z<10; z++ ) { }   // untyped for-init variable
 print( z ); // 10
 ```
 

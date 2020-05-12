@@ -12,10 +12,10 @@ BeanShell is a <em>natural</em> scripting language for Java.
 Traditionally, the primary difference between a scripting language and 
 a compiled language has been in its type system: the way in which you define 
 and use data elements.  You might be thinking that there is a more obvious 
-difference here - that of "interpreted" code vs. compiled code.  But 
+difference here - that of "interpreted" code vs. compiled code.  But, 
 the compiler in and of itself does not fundamentally change the way you work 
 with a language.  Nor does interpreting a language necessarily make 
-it more useful for what we think of as "scripting".
+it more useful for what we think of as "scripting."
 It is the type system of a language that makes it possible for a compiler 
 to analyze the structure of an application for correctness.
 Without types, compilation is reduced to just a grammar check and an 
@@ -24,19 +24,19 @@ From the developer's perspective, it is also the type system that
 characterizes the way in which we interact with the code.
 
 
-Types are good.  Without strongly type languages it would be very hard to
+Types are good.  Without strongly-typed languages it would be very hard to
 write large scale systems and make any assertions about their correctness
 before they are run.  But working with types imposes a burden on the developer.
 Types are labels and labeling things can be tedious.  It can be especially 
 tedious during certain kinds of development or special applications where 
 it is flexibility and not program structure that is paramount.  
-There are times where simplicity and ease of use is a more important 
+There are times when simplicity and ease of use are more important 
 criterion.  
 
 
 This is not just rationalization to cover some underlying laziness.  
 Productivity affects
-what people do and more importantly do *not* do in the real world, much more
+what people do and, more importantly, do *not* do in the real world, much more
 than you might think.  There is a lot of important software that exists in 
 the world today only because the cost/benefit ratio in some developer's mind 
 reached a certain threshold.  
@@ -48,9 +48,9 @@ in general, vitally important as a collective but almost insignificant
 individually.  It's a "tragedy of the commons" that leads individual
 developers to repeatedly weigh the importance of writing another unit test
 with working on "real code".
-Give developers have a tool that makes it easy to perform a test with a line or
-two of code they will probably use it.  If, moreover, it is also a tool that
-they enjoy using during their development process - that saves the time, they
+Give developers a tool that makes it easy to perform a test with a line or
+two of code and they will probably use it.  If, moreover, it is also a tool that
+they enjoy using during their development process - that saves them time, they
 will be even more inclined to use it.   
 
 
@@ -76,7 +76,7 @@ dominated by text and course-grained tools.
 As such these scripting languages have evolved
 sophisticated mechanisms for working with these simple types (regular
 expressions, pipes, etc.). 
-As a result there has developed a casm between the scripting languages 
+As a result there has developed a chasm between the scripting languages 
 and the application languages created by the collapse of the type system 
 in-between.
 The scripting languages have remained a separate species, isolated and 
@@ -101,7 +101,7 @@ easy.  BeanShell does not impose a syntactic boundary between your
 scripts and Java.
 
 
-But the bridge to Java extends much deeper than simple code similarity.  
+But, the bridge to Java extends much deeper than simple code similarity.  
 BeanShell is one of a new breed of scripting languages made possible by
 Java's advanced reflection capabilities.  Since BeanShell can run in the same
 Java virtual machine as your application, you can freely work with real,
@@ -140,7 +140,7 @@ Emacs as part of the JDE and with Sun Microsystem's NetBeans / Forte for Java
 IDEs.  BeanShell is also bundled by BEA with their Weblogic application 
 server.  We've had reports of BeanShell being used everywhere from 
 the high energy physics laboratory CERN, to classrooms teaching programming
-to nine year olds.  BeanShell is being used in everything from large 
+to 9&ndash;year&ndash;olds.  BeanShell is being used in everything from large 
 financial applications all the way down to embedded systems floating in Buoys 
 in the pacific ocean.   I attribute this success to the power of the open 
 source development model and owe many thanks to everyone who has contributed.

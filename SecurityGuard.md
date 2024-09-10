@@ -60,8 +60,8 @@ BeanShell code:
 ```bsh
 import java.util.*;
 
-var myMap = new HashMap(); // No problem creating a HashMap
-var myList = new ArrayList(); // SecurityError: Can't call this construct: new java.util.List();
+var myMap = new HashMap<Object, Object>(); // No problem creating a HashMap
+var myList = new ArrayList<Object>(); // SecurityError: Can't call this construct: new java.util.List();
 ```
 
 <h3>Prevent from invoking a method</h3>
@@ -87,7 +87,7 @@ BeanShell code:
 ```bsh
 import java.util.*;
 
-var myList = new ArrayList();
+var myList = new ArrayList<String>();
 
 myList.add("Hello");
 myList.add("World");
@@ -243,9 +243,9 @@ import bsh.security.SecurityGuard;
 class MySecurityGuard implements SecurityGuard {
 
     @Override
-    public boolean canGetStaticField(Class<?> _class, String fieldName) {
-        if (Collections.class == _class && fieldName.equals("EMPTY_MAP"))
-            return false; // Note: prevent getting the static field 'EMPTY_MAP' of Collections
+    public boolean canExtends(Class<?> superClass) {
+        if (superClass == HashMap.class)
+            return false; // Note: prevent extending the class HashMap
         return true;
     }
 
@@ -258,7 +258,33 @@ import java.util.*;
 
 class MyList<T> extends ArrayList<T> {}
 
-class MyMap<K, V> extends HashMap<K, V> {} // SecurityError: Can't get this static field: java.util.Collections.EMPTY_MAP
+class MyMap<K, V> extends HashMap<K, V> {} // SecurityError: Can't extend this class: java.util.HashMap
 ```
 
 <h3>Prevent from implementing an interface</h3>
+
+SecurityGuard:
+```java
+import java.util.*;
+import bsh.security.SecurityGuard;
+
+class MySecurityGuard implements SecurityGuard {
+
+    @Override
+    public boolean canImplements(Class<?> _interface) {
+        if (_interface == List.class)
+            return false;
+        return true;
+    }
+
+}
+```
+
+BeanShell code:
+```bsh
+import java.util.*;
+
+class MyMap<K, V> extends HashMap<K, V> implements Map<K, V> {}
+
+class MyList<T> extends ArrayList<T> implements List<T> {} // Can't implement this interface: java.util.List
+```

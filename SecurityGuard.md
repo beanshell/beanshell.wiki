@@ -1,0 +1,47 @@
+<h2>SecurityGuard - the API to prevent the execution of malicious code</h2>
+
+Any interpreted language have a common issue of unknown source code that can be malicious code. For example, supose that you're using BeanShell to make an AWS Lambda competitor, where you let your users create Java code and run it, how do you know that the user code isn't malicious ? How do you know that it won't have any bad effect, like stopping the entire server or making dump of server files, including the application source code ? To solve that we have **SecurityGuard**, the API to prevent the execution of malicious code.
+
+<h2>Basic structure exampĺe</h2>
+
+In code, **SecurityGuard** is just an interface to be implemented and added into `bsh.Interpreter`
+
+Note: the example bellow is just an basic example, it don't prevent the execution of anything!
+
+```java
+import bsh.Interpreter;
+import bsh.security.SecurityGuard;
+
+public class Main {
+
+    public static void main(String[] args) throws Throwable {
+
+        // This is your implementation of SecurityGuard
+        class MySecurityGuard implements SecurityGuard {}
+
+        // Add your SecurityGuard to be used by the Interpreter
+        Interpreter.mainSecurityGuard.add(new MySecurityGuard());
+
+        // Create an interpreter instance an evaluate the code
+        Interpreter interpreter = new Interpreter();
+        interpreter.eval("... code to be evaluated");
+
+    }
+    
+}
+```
+
+<h2>How prevent the execution of malicious code</h2>
+
+In the given example above, `MySecurityGuard` has no validation, so it don't prevent the execution of anything, then, how can we do that ?
+
+As spoke in the begin, `SecurityGuard` is just an interface to be implemented, all members of this interface are used to validate the execution of some specific thing, then we have those possibilities:
+
+<h3>Prevent the creation of an object</h3>
+
+SecurityGuard:
+```java
+class MySecurityGuard implements SecurityGuard {}
+```
+
+

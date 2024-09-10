@@ -37,7 +37,7 @@ In the given example above, `MySecurityGuard` has no validation, so it don't pre
 
 As spoke in the begin, `SecurityGuard` is just an interface to be implemented, all members of this interface are used to validate the execution of some specific thing, then we have those possibilities:
 
-<h3>Prevent the creation of an object</h3>
+<h3>Prevent from creating an object</h3>
 
 SecurityGuard:
 ```java
@@ -64,6 +64,38 @@ var myMap = new HashMap(); // No problem creating a HashMap
 var myList = new ArrayList(); // SecurityError: Can't call this construct: new java.util.List();
 ```
 
-<h3>Prevent the creation of an object</h3>
-<h3>Prevent the creation of an object</h3>
-<h3>Prevent the creation of an object</h3>
+<h3>Prevent from invoking a method</h3>
+
+import java.util.List;
+import bsh.security.SecurityGuard;
+
+class MySecurityGuard implements SecurityGuard {
+
+    @Override
+    public boolean canInvokeMethod(Object thisArg, String methodName, Object[] args) {
+        if (thisArg instanceof List && methodName.equals("size"))
+            return false; // Note: can't call the method '.size()' of a List
+        return false;
+    }
+
+}
+```
+
+BeanShell code:
+```bsh
+import java.util.*;
+
+var myList = new ArrayList();
+
+myList.add("Hello");
+myList.add("World");
+myList.size(); // SecurityError: Can't invoke this method: java.util.ArrayList.size();
+```
+
+<h3>Prevent from invoking an static method</h3>
+<h3>Prevent from invoking a local method</h3>
+<h3>Prevent from invoking a super method</h3>
+<h3>Prevent from getting a field</h3>
+<h3>Prevent from getting a static fieldh3>
+<h3>Prevent from extending a class</h3>
+<h3>Prevent from implementing an interface</h3>

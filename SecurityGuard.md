@@ -146,7 +146,119 @@ eval("30 * 3"); // SecurityError: Can't invoke this local method: eval(java.lang
 ```
 
 <h3>Prevent from invoking a super method</h3>
+
+SecurityGuard:
+```java
+import bsh.security.SecurityGuard;
+
+class MySecurityGuard implements SecurityGuard {
+
+    @Override
+    public boolean canInvokeSuperMethod(Class<?> superClass, Object thisArg, String methodName, Object[] args) {
+        if (methodName.equals("getNum1"))
+            return false; // Note: prevent the execution of any super method '.getNum1()'
+        return true;
+    }
+
+}
+```
+
+BeanShell code:
+```bsh
+class Cls1 {
+    int getNum1() { return 1; }
+};
+
+class Cls2 extends Cls1 {
+    int getNum() {
+        return super.getNum1(); // SecurityError: Can't invoke this super method: Cls1.method()
+    }
+};
+
+new Cls2().getNum(); // SecurityError: Can't invoke this super method: Cls1.method()
+```
+
 <h3>Prevent from getting a field</h3>
-<h3>Prevent from getting a static fieldh3>
+
+SecurityGuard:
+```java
+import bsh.security.SecurityGuard;
+
+class MySecurityGuard implements SecurityGuard {
+
+    @Override
+    public boolean canGetField(Object thisArg, String fieldName) {
+        if (thisArg.getClass().isArray() && fieldName.equals("length"))
+            return false; // Note: prevent getting the field 'length' of any array
+        return true;
+    }
+
+}
+```
+
+BeanShell code:
+```bsh
+class Cls1 {
+    int myNum = 82;
+}
+
+new Cls1().myNum;
+new Object[0].length; // SecurityError: Can't get this field: java.lang.Object[].length
+```
+
+<h3>Prevent from getting a static field</h3>
+
+SecurityGuard:
+```java
+import java.util.*;
+import bsh.security.SecurityGuard;
+
+class MySecurityGuard implements SecurityGuard {
+
+    @Override
+    public boolean canGetStaticField(Class<?> _class, String fieldName) {
+        if (Collections.class == _class && fieldName.equals("EMPTY_MAP"))
+            return false; // Note: prevent getting the static field 'EMPTY_MAP' of Collections
+        return true;
+    }
+
+}
+```
+
+BeanShell code:
+```bsh
+import java.util.*;
+
+Collections.EMPTY_LIST;
+Collections.EMPTY_MAP; // SecurityError: Can't get this static field: java.util.Collections.EMPTY_MAP
+```
+
 <h3>Prevent from extending a class</h3>
+
+SecurityGuard:
+```java
+import java.util.*;
+import bsh.security.SecurityGuard;
+
+class MySecurityGuard implements SecurityGuard {
+
+    @Override
+    public boolean canGetStaticField(Class<?> _class, String fieldName) {
+        if (Collections.class == _class && fieldName.equals("EMPTY_MAP"))
+            return false; // Note: prevent getting the static field 'EMPTY_MAP' of Collections
+        return true;
+    }
+
+}
+```
+
+BeanShell code:
+```bsh
+import java.util.*;
+
+class MyList<T> extends ArrayList<T> {}
+
+class MyMap<K, V> extends HashMap<K, V> {} // SecurityError: Can't get this static field: java.util.Collections.EMPTY_MAP
+```
+
 <h3>Prevent from implementing an interface</h3>

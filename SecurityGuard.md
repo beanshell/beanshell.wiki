@@ -65,3 +65,5 @@ var myList = new ArrayList(); // SecurityError: Can't call this construct: new j
 ```
 
 <h3>Prevent the creation of an object</h3>
+<h3>Prevent the creation of an object</h3>
+<h3>Prevent the creation of an object</h3>

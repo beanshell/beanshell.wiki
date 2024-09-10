@@ -41,7 +41,7 @@ As spoke in the begin, `SecurityGuard` is just an interface to be implemented, a
 
 SecurityGuard:
 ```java
-import java.util.List;
+import java.util.*;
 import bsh.security.SecurityGuard;
 
 class MySecurityGuard implements SecurityGuard {
@@ -66,7 +66,9 @@ var myList = new ArrayList(); // SecurityError: Can't call this construct: new j
 
 <h3>Prevent from invoking a method</h3>
 
-import java.util.List;
+SecurityGuard:
+```java
+import java.util.*;
 import bsh.security.SecurityGuard;
 
 class MySecurityGuard implements SecurityGuard {
@@ -93,7 +95,56 @@ myList.size(); // SecurityError: Can't invoke this method: java.util.ArrayList.s
 ```
 
 <h3>Prevent from invoking an static method</h3>
+
+SecurityGuard:
+```java
+import java.util.*;
+import bsh.security.SecurityGuard;
+
+class MySecurityGuard implements SecurityGuard {
+
+    @Override
+    public boolean canInvokeStaticMethod(Class<?> _class, String methodName, Object[] args) {
+        if (_class == Collections.class && methodName.equals("emptyList"))
+            return false; // Note: can't call the method '.emptyList()' of a Collections
+        return true;
+    }
+
+}
+```
+
+BeanShell code:
+```bsh
+import java.util.*;
+
+Collections.emptyMap();
+Collections.emptyList(); // SecurityError: Can't invoke this static method: java.util.Collections.emptyList();
+```
+
 <h3>Prevent from invoking a local method</h3>
+
+SecurityGuard:
+```java
+import bsh.security.SecurityGuard;
+
+class MySecurityGuard implements SecurityGuard {
+
+    @Override
+    public boolean canInvokeLocalMethod(String methodName, Object[] args) {
+        if (methodName.equals("eval"))
+            return false; // Note: can't call the local method 'eval()'
+        return true;
+    }
+
+}
+```
+
+BeanShell code:
+```bsh
+clear();
+eval("30 * 3"); // SecurityError: Can't invoke this local method: eval(java.lang.String)
+```
+
 <h3>Prevent from invoking a super method</h3>
 <h3>Prevent from getting a field</h3>
 <h3>Prevent from getting a static fieldh3>

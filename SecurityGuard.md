@@ -41,7 +41,27 @@ As spoke in the begin, `SecurityGuard` is just an interface to be implemented, a
 
 SecurityGuard:
 ```java
-class MySecurityGuard implements SecurityGuard {}
+import java.util.List;
+import bsh.security.SecurityGuard;
+
+class MySecurityGuard implements SecurityGuard {
+
+    @Override
+    public boolean canConstruct(Class<?> _class, Object[] args) {
+        if (List.class.isAssignableFrom(_class))
+            return false; // Note: can't create the object if it's going to be a List
+        return true;
+    }
+
+}
 ```
 
+BeanShell code:
+```bsh
+import java.util.*;
 
+var myMap = new HashMap(); // No problem creating a HashMap
+var myList = new ArrayList(); // SecurityError: Can't call this construct: new java.util.List();
+```
+
+<h3>Prevent the creation of an object</h3>

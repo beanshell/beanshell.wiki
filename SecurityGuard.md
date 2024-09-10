@@ -145,39 +145,6 @@ clear();
 eval("30 * 3"); // SecurityError: Can't invoke this local method: eval(java.lang.String)
 ```
 
-<h3>Prevent from invoking a super method</h3>
-
-SecurityGuard:
-```java
-import bsh.security.SecurityGuard;
-
-class MySecurityGuard implements SecurityGuard {
-
-    @Override
-    public boolean canInvokeSuperMethod(Class<?> superClass, Object thisArg, String methodName, Object[] args) {
-        if (methodName.equals("getNum1"))
-            return false; // Note: prevent the execution of any super method '.getNum1()'
-        return true;
-    }
-
-}
-```
-
-BeanShell code:
-```bsh
-class Cls1 {
-    int getNum1() { return 1; }
-};
-
-class Cls2 extends Cls1 {
-    int getNum() {
-        return super.getNum1(); // SecurityError: Can't invoke this super method: Cls1.method()
-    }
-};
-
-new Cls2().getNum(); // SecurityError: Can't invoke this super method: Cls1.method()
-```
-
 <h3>Prevent from getting a field</h3>
 
 SecurityGuard:

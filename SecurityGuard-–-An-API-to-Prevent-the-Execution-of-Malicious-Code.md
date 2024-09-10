@@ -1,12 +1,12 @@
-<h2>SecurityGuard - the API to prevent the execution of malicious code</h2>
+<h2>SecurityGuard – An API to Prevent the Execution of Malicious Code</h2>
 
-Any interpreted language have a common issue of unknown source code that can be malicious code. For example, supose that you're using BeanShell to make an AWS Lambda competitor, where you let your users create Java code and run it, how do you know that the user code isn't malicious ? How do you know that it won't have any bad effect, like stopping the entire server or making dump of server files, including the application source code ? To solve that we have **SecurityGuard**, the API to prevent the execution of malicious code.
+Any interpreted language has the common issue of running unknown source code, which can be malicious. For example, suppose you are using BeanShell to create an AWS Lambda competitor, where you let your users create Java code and run it, how do you know that the user’s code isn’t malicious? How do you know it won’t cause any harmful effects, like stopping the entire server or dumping server files, including the application’s source code? To solve that we have **SecurityGuard**, the API to prevent the execution of malicious code.
 
 <h2>Basic structure exampĺe</h2>
 
 In code, **SecurityGuard** is just an interface to be implemented and added into `bsh.Interpreter`
 
-Note: the example bellow is just an basic example, it don't prevent the execution of anything!
+Note: The example below is just a basic example; it doesn’t prevent the execution of anything!
 
 ```java
 import bsh.Interpreter;
@@ -35,7 +35,7 @@ public class Main {
 
 In the given example above, `MySecurityGuard` has no validation, thus it don't prevent the execution of anything, but how can we do that ?
 
-As spoke in the begin, `SecurityGuard` is just an interface to be implemented, all methods of this interface are used to validate the execution of some specific thing and you can implement each method to have your own logic to prevent the execution of something that you want to. Here are some examples of the possibilities:
+As mentioned in the beginning, `SecurityGuard` is just an interface to be implemented, all methods of this interface are used to validate the execution of some specific thing and you can implement each method to have your own logic to prevent the execution of something that you want to. Here are a few examples of what’s possible:
 
 <h3>Prevent from creating an object</h3>
 

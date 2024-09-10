@@ -35,7 +35,7 @@ public class Main {
 
 In the given example above, `MySecurityGuard` has no validation, so it don't prevent the execution of anything, then, how can we do that ?
 
-As spoke in the begin, `SecurityGuard` is just an interface to be implemented, all members of this interface are used to validate the execution of some specific thing, then we have those possibilities:
+As spoke in the begin, `SecurityGuard` is just an interface to be implemented, all methods of this interface are used to validate the execution of some specific thing and you can implement each method to have your own logic to prevent the execution of something that you want to. Here are some examples of the possibilities:
 
 <h3>Prevent from creating an object</h3>
 

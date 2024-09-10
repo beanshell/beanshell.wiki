@@ -273,7 +273,7 @@ class MySecurityGuard implements SecurityGuard {
     @Override
     public boolean canImplements(Class<?> _interface) {
         if (_interface == List.class)
-            return false;
+            return false; // Note: prevent implementing the interface List
         return true;
     }
 
